@@ -13,7 +13,7 @@
    generateOne(fr, target,log) -> one post via the content model -> { body, hashtags, cta } | null
    Never throws out of start/sweep. */
 let _pool = null; function pool() { if (!_pool) _pool = require('./dbPool.cjs').pool(); return _pool; }
-const MODEL = process.env.SEOPOST_MODEL || process.env.BRAIN_MODEL;
+const MODEL = process.env.SEOPOST_MODEL || process.env.BRAIN_MODEL || 'claude-haiku-4-5'; // same content path emailLeads.cjs uses
 const QUEUE = 5;       // keep ~5 unposted drafts per office
 const PER_RUN = 3;     // generate at most 3 per office per sweep
 const REPOST_DAYS = 21; // don't re-target the same keyword within 21 days
@@ -47,7 +47,7 @@ function serviceOf(keyword, city, brandTerm) {
 }
 
 async function generateOne(fr, target, log) {
-  if (!MODEL || !process.env.ANTHROPIC_API_KEY) { if (typeof log === 'function') log('SEOPOSTS_V1: no content model/key'); return null; }
+  if (!process.env.ANTHROPIC_API_KEY) { if (typeof log === 'function') log('SEOPOSTS_V1: no ANTHROPIC_API_KEY in env'); return null; }
   const service = serviceOf(target.keyword, target.city, fr.brand);
   const rankDesc = target.found ? ('are ranked #' + target.rank + ' for it') : ('do not yet appear for it');
   const sys = 'You write Google Business Profile posts for ' + fr.dba_name + ', a ' + (fr.brand || 'home services') + ' business serving ' + (fr.city || 'the local area') + (fr.state ? ', ' + fr.state : '') + '. '
