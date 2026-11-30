@@ -37,14 +37,20 @@ function selfRe(fr) {
 
 async function _one(q, location) {
   if (!SERP) return { ok: false, error: 'no serpapi key' };
-  const p = new URLSearchParams({ engine: 'google_local', q: q, location: location, hl: 'en', gl: 'us', api_key: SERP });
-  try {
-    const r = await fetch('https://serpapi.com/search?' + p.toString());
-    const j = await r.json().catch(() => ({}));
-    if (j.error) return { ok: false, error: String(j.error).slice(0, 140) };
-    const arr = Array.isArray(j.local_results) ? j.local_results : ((j.local_results && j.local_results.places) || []);
-    return { ok: true, results: arr };
-  } catch (e) { return { ok: false, error: e.message }; }
+  const url = 'https://serpapi.com/search?' + new URLSearchParams({ engine: 'google_local', q: q, location: location, hl: 'en', gl: 'us', api_key: SERP }).toString();
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const r = await fetch(url);
+      const j = await r.json().catch(() => ({}));
+      if (j.error) {
+        if (attempt === 1 && /try again later|couldn't get valid results|temporarily|rate/i.test(String(j.error))) { await sleep(2500); continue; } // transient - one retry
+        return { ok: false, error: String(j.error).slice(0, 140) };
+      }
+      const arr = Array.isArray(j.local_results) ? j.local_results : ((j.local_results && j.local_results.places) || []);
+      return { ok: true, results: arr };
+    } catch (e) { if (attempt === 1) { await sleep(2500); continue; } return { ok: false, error: e.message }; }
+  }
+  return { ok: false, error: 'retry exhausted' };
 }
 
 /* find this office in a local_results array: learned place_id first, else brand name. {rank, place_id} | null */
