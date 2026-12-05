@@ -45,12 +45,15 @@ button.card.small.on{padding:13px 15px}
 .bar.pop{animation:pop .35s ease}
 @keyframes pop{0%{transform:translateY(0)}40%{transform:translateY(-4px)}100%{transform:translateY(0)}}
 .fine{font-size:11.5px;line-height:1.55;color:#5A6372}
+.onlymark{border:2px solid var(--gold);background:var(--sand);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px}
 @media (max-width:760px){
  .pad{padding-left:16px;padding-right:16px}
  h1{font-size:30px}
  .compare,.complete{margin-left:16px;margin-right:16px;grid-template-columns:1fr}
  .compare .right{border-left:0;padding-left:0;border-top:1px solid #3A4358;padding-top:18px}
  .grid3{grid-template-columns:1fr}
+ .grid4{grid-template-columns:1fr 1fr}
  .bar{padding:12px 16px}
  .bar .nudge{text-align:left;font-size:14px}
 }
@@ -73,7 +76,7 @@ button.card.small.on{padding:13px 15px}
 <div class="row"><span>Outbound (happy calls, win-back)</span><span>$1,000</span></div>
 <div class="row"><span>Speed-to-lead (priced by lead volume)</span><span>$500–$1,000+</span></div>
 <div class="row" style="font-size:15px;font-weight:700;color:#fff;border-top:1px solid #3A4358;padding-top:10px"><span>Per month</span><span>$3,000–$3,500</span></div>
-<div style="font-size:12.5px;line-height:1.5;color:#F0A9A0">— and still no phone quotes off your pricebook, no commercial outreach, and no tech or CSR coaching.</div>
+<div style="font-size:12.5px;line-height:1.5;color:#F0A9A0">— and still no real quotes on the phone, no crews, no in-field estimates, no commercial outreach, and no tech or CSR coaching.</div>
 </div>
 <div class="right">
 <div style="font-size:14px;font-weight:600">Mark Call Center</div>
@@ -85,6 +88,23 @@ button.card.small.on{padding:13px 15px}
 <section class="pad" style="padding-top:30px;display:flex;flex-direction:column;gap:12px" aria-label="Step 1, your phones">
 <div class="eyebrow">STEP 1 · YOUR PHONES</div>
 <div class="grid3" id="tiers"></div>
+</section>
+
+<section class="pad" style="padding-top:22px" aria-label="Only Mark does this">
+<div class="onlymark">
+<div class="eyebrow" style="color:var(--goldInk)">ONLY MARK DOES THIS — ALL INCLUDED IN THE $2,500 CALL CENTER</div>
+<div class="grid4">
+<div><div style="font-weight:700;font-size:14px">✓ Books multiple techs</div><div style="font-size:12.5px;line-height:1.45;color:#2A3140;margin-top:3px">Sizes the crew and books two techs or a full crew on one job.</div></div>
+<div><div style="font-weight:700;font-size:14px">✓ In-field estimator</div><div style="font-size:12.5px;line-height:1.45;color:#2A3140;margin-top:3px">A tech&#39;s voice note at the house becomes a finished estimate in seconds — good, better, best.</div></div>
+<div><div style="font-weight:700;font-size:14px">✓ Materials and labor in every quote</div><div style="font-size:12.5px;line-height:1.45;color:#2A3140;margin-top:3px">Labor from your rates plus live material prices from the store nearest the customer.</div></div>
+<div><div style="font-weight:700;font-size:14px">✓ Financing in the quote</div><div style="font-size:12.5px;line-height:1.45;color:#2A3140;margin-top:3px">The monthly payment shown right next to the total, fees included.</div></div>
+<div><div style="font-weight:700;font-size:14px">✓ Permit fees in the quote</div><div style="font-size:12.5px;line-height:1.45;color:#2A3140;margin-top:3px">Priced by the customer&#39;s own city or county, only where the job needs one.</div></div>
+<div><div style="font-weight:700;font-size:14px">✓ Checks the weather</div><div style="font-size:12.5px;line-height:1.45;color:#2A3140;margin-top:3px">Looks at the forecast before booking outdoor work.</div></div>
+<div><div style="font-weight:700;font-size:14px">✓ 30 voices</div><div style="font-size:12.5px;line-height:1.45;color:#2A3140;margin-top:3px">Pick the voice and personality that sounds like your office.</div></div>
+<div><div style="font-weight:700;font-size:14px">✓ 5 languages</div><div style="font-size:12.5px;line-height:1.45;color:#2A3140;margin-top:3px">English, Spanish, French, German and Portuguese — translated back to English for you.</div></div>
+</div>
+<div style="font-size:13px;font-weight:600;color:var(--ink)">No other AI call center quotes a real price on the phone, sends a crew, or writes the estimate in the field — at any price.</div>
+</div>
 </section>
 
 <section class="pad" style="padding-top:30px;display:flex;flex-direction:column;gap:22px" aria-label="Step 2, add departments">
@@ -133,7 +153,7 @@ button.card.small.on{padding:13px 15px}
     { eyebrow: 'WORK YOUR BOOK', name: 'Outbound', price: 800, add: true, lead: 'Add to Inbound — Mark calls out for you:',
       points: ['Happy calls after every job', 'Review requests to the right customers', 'Rebooking and win-back of lapsed customers', 'Unsold-estimate recovery — text first, then call', 'Membership follow-ups and renewals', 'Day-before appointment confirmations'] },
     { eyebrow: 'THE WHOLE CALL CENTER', name: 'Mark Call Center', price: 700, add: true, lead: 'Add to Inbound + Outbound:',
-      points: ['Speed-to-lead — calls and texts every new lead within a minute (Google, Angi, Home Depot, your website)', 'All outbound, including commercial intro calls to property managers and businesses', 'Phone quotes off your pricebook — permits and financing built in', 'Tech coaching — every field visit scored, Rilla-style', 'CSR coaching — every office call scored and coached'] }
+      points: ['Speed-to-lead — calls and texts every new lead within a minute (Google, Angi, Home Depot, your website)', 'All outbound, including commercial intro calls to property managers and businesses', 'Phone quotes off your pricebook — materials, labor, permit fees and financing in every quote', 'In-field estimator — a tech’s voice note becomes a finished estimate in seconds', 'Tech coaching — every field visit scored, Rilla-style', 'CSR coaching — every office call scored and coached'] }
   ];
   var GROUPS = [
     { title: 'RUN THE BUSINESS FROM YOUR PHONE', items: [
