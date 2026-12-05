@@ -45,6 +45,21 @@ button.card.small.on{padding:13px 15px}
 .bar.pop{animation:pop .35s ease}
 @keyframes pop{0%{transform:translateY(0)}40%{transform:translateY(-4px)}100%{transform:translateY(0)}}
 .fine{font-size:11.5px;line-height:1.55;color:#5A6372}
+.save{margin:30px 48px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.save-head{background:#F3F5F8;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.save-cols{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.save-col{padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.save-col+.save-col{border-left:1px solid var(--line)}
+button.line{font:inherit;color:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center}
+button.line:focus-visible{outline:3px solid #1E5FBF;outline-offset:2px}
+button.line .box{width:20px;height:20px;border-radius:5px;border:2px solid #9AA3B2;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}
+button.line.on{border-color:var(--gold);background:var(--cream)}
+button.line.on .box{background:var(--gold);border-color:var(--gold)}
+button.line:not(.on) .amt{color:#9AA3B2;text-decoration:line-through}
+.vans{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.vans button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.save-sum{background:var(--ink);color:#fff;padding:20px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+@media (max-width:760px){.save{margin-left:16px;margin-right:16px}.save-cols{grid-template-columns:1fr}.save-col+.save-col{border-left:0;border-top:1px solid var(--line)}.save-sum{grid-template-columns:1fr}}
 .onlymark{border:2px solid var(--gold);background:var(--sand);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px}
 @media (max-width:760px){
@@ -113,6 +128,24 @@ button.card.small.on{padding:13px 15px}
 <div style="font-size:14px;line-height:1.5;color:var(--muted)">Each runs inside your Mark dashboard on your own numbers, for a fraction of the person, service or software it replaces. Per location, per month.</div>
 </div>
 <div id="groups" style="display:flex;flex-direction:column;gap:22px"></div>
+</section>
+
+<section class="save" aria-label="What Mark replaces">
+<div class="save-head">
+<div class="eyebrow" style="color:var(--goldInk)">WHAT MARK REPLACES — YOUR SAVINGS</div>
+<div class="serif" style="font-size:26px;font-weight:700;line-height:1.2">Add up the software and the people Mark replaces.</div>
+<div style="font-size:14px;line-height:1.5;color:var(--muted)">Uncheck anything you don’t pay for today or wouldn’t hire. The total updates as you go.</div>
+</div>
+<div class="save-cols">
+<div class="save-col"><div class="eyebrow">SOFTWARE YOU’RE STACKING</div><div id="soft" style="display:flex;flex-direction:column;gap:8px"></div></div>
+<div class="save-col"><div class="eyebrow">PEOPLE YOU’D HAVE TO PAY</div><div id="people" style="display:flex;flex-direction:column;gap:8px"></div></div>
+</div>
+<div class="save-sum" role="status" aria-live="polite">
+<div><div style="font-size:12px;font-weight:700;letter-spacing:1.4px;color:#B9C2D3">WHAT YOU’D PAY</div><div class="serif" style="font-size:30px;font-weight:700" id="sv-stack"></div><div style="font-size:12px;color:#B9C2D3">a month</div></div>
+<div><div style="font-size:12px;font-weight:700;letter-spacing:1.4px;color:#B9C2D3">MARK COMPLETE</div><div class="serif" style="font-size:30px;font-weight:700">$3,900</div><div style="font-size:12px;color:#B9C2D3">a month, everything</div></div>
+<div><div style="font-size:12px;font-weight:700;letter-spacing:1.4px;color:#E3B56A">YOU KEEP</div><div class="serif" style="font-size:30px;font-weight:700;color:#E3B56A" id="sv-keep"></div><div style="font-size:12px;color:#E3B56A" id="sv-year"></div></div>
+</div>
+<p class="fine" style="margin:0;padding:12px 24px 16px">Software prices are each company’s published or reported rates (Rilla: its 5-seat minimum at about $4,000–$5,000 per seat a year). Pay is the U.S. Bureau of Labor Statistics national median for each job, wages only — before payroll taxes, benefits and workers’ comp, which add roughly 20–30% more.</p>
 </section>
 
 <section class="complete" aria-label="Mark Complete">
@@ -255,6 +288,63 @@ button.card.small.on{padding:13px 15px}
     document.getElementById('takeAll').textContent = st.complete ? '✓ Everything selected' : 'Get everything for $3,900';
     var bar = document.getElementById('bar'); bar.classList.remove('pop'); void bar.offsetWidth; bar.classList.add('pop');
   }
+
+  /* WHAT MARK REPLACES: the stack an owner pays for today, and the people he'd have to hire, against Mark Complete */
+  var SOFT = [
+    ['Handoff', 'AI estimating', 239, 'In-field estimator'],
+    ['Rilla', 'tech ride-along coaching, 5-seat minimum', 1667, 'Tech coaching'],
+    ['Digital Shift', 'SEO agency', 1000, 'SEO'],
+    ['ServiceTitan Marketing Pro', 'email and text marketing', 680, 'Campaigns'],
+    ['Zubie', 'fleet tracking, $45 per van', 45, 'Fleet + Spiffs', true]
+  ];
+  var PEOPLE = [
+    ['CSR', 'answers and books the phones', 3731, 'Inbound + Outbound'],
+    ['Outside salesperson', 'commercial accounts and leads', 6007, 'Commercial intro calls + speed-to-lead'],
+    ['Bookkeeper', 'books and collections', 4223, 'Books'],
+    ['Office manager', 'runs the office', 5288, 'Ask Mark, Owner Orders, Morning Briefing'],
+    ['Dispatcher', 'schedules techs and crews', 3905, 'Books crews, routes and running late'],
+    ['Social media / marketing manager', 'ads, posts and campaigns', 6563, 'Ad Manager + Campaigns'],
+    ['HR manager', 'hiring, write-ups, files', 6328, 'HR Department'],
+    ['Offsite assistant', 'full-time, offshore', 1500, 'Owner Orders'],
+    ['Fleet manager', 'vans, drivers, tools', 5043, 'Fleet + Tool Crib'],
+    ['Tech & CSR coach', 'trains and scores your team', 5773, 'Tech + CSR coaching']
+  ];
+  var sv = { off: {}, vans: 5 };
+  function svLine(list, el, prefix) {
+    list.forEach(function (x, i) {
+      var wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;flex-direction:column;gap:6px';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'line';
+      b.innerHTML = '<span class="box" aria-hidden="true"></span><span><span style="font-weight:700;font-size:14px">' + esc(x[0]) + '</span> <span style="font-size:12.5px;color:#5A6372">— ' + esc(x[1]) + '</span><br><span style="font-size:12px;color:var(--goldInk)">Mark: ' + esc(x[3]) + '</span></span><span class="amt serif" style="font-weight:700;font-size:16px"></span>';
+      b.addEventListener('click', function () { sv.off[prefix + i] = !sv.off[prefix + i]; svDraw(); });
+      wrap.appendChild(b);
+      if (x[4]) {   /* the van count sits under its own line - its own buttons, never inside the line's button */
+        var v = document.createElement('div'); v.className = 'vans'; v.style.marginLeft = '44px';
+        v.innerHTML = '<span style="font-size:12.5px;color:#5A6372">Vans:</span><button type="button" aria-label="Fewer vans">−</button><span style="font-size:13px;font-weight:600;min-width:56px;text-align:center" class="vc"></span><button type="button" aria-label="More vans">+</button>';
+        var bs = v.querySelectorAll('button');
+        bs[0].addEventListener('click', function () { sv.vans = Math.max(1, sv.vans - 1); svDraw(); });
+        bs[1].addEventListener('click', function () { sv.vans = Math.min(200, sv.vans + 1); svDraw(); });
+        wrap.appendChild(v); x.vc = v.querySelector('.vc');
+      }
+      x.el = b; x.key = prefix + i; el.appendChild(wrap);
+    });
+  }
+  svLine(SOFT, document.getElementById('soft'), 's'); svLine(PEOPLE, document.getElementById('people'), 'p');
+  function svDraw() {
+    var total = 0;
+    SOFT.concat(PEOPLE).forEach(function (x) {
+      var amt = x[4] ? x[2] * sv.vans : x[2], on = !sv.off[x.key];
+      x.el.classList.toggle('on', on); x.el.setAttribute('aria-pressed', on);
+      x.el.querySelector('.box').textContent = on ? '✓' : '';
+      x.el.querySelector('.amt').textContent = money(amt);
+      if (x[4]) x.vc.textContent = sv.vans + (sv.vans === 1 ? ' van' : ' vans');
+      if (on) total += amt;
+    });
+    document.getElementById('sv-stack').textContent = money(total);
+    var keep = total - COMPLETE;
+    document.getElementById('sv-keep').textContent = keep > 0 ? money(keep) : '$0';
+    document.getElementById('sv-year').textContent = keep > 0 ? money(keep * 12) + ' a year' : 'a month';
+  }
+  svDraw();
   draw();
 })();
 </script>
