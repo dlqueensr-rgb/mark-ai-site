@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mark AI Pricing - Build Your Plan</title>
+<!-- PRICING_V1 (David, Dec 5 2026 - "how do i send this to a customer"): the clickable plan builder from the price sheet, as one
+     self-contained page. Sent by link only - not in the site menu, not indexed. Works saved to a desktop and opened offline too. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141A2B;--muted:#4A5366;--line:#DCE1E8;--gold:#B07A2E;--goldInk:#8A5A17;--cream:#FDF8EF;--sand:#F8EFDF}
+*{box-sizing:border-box}
+body{margin:0;background:#E9EDF3;color:var(--ink);font-family:Inter,Arial,sans-serif}
+.serif{font-family:'Source Serif 4',Georgia,serif}
+.sheet{max-width:900px;margin:0 auto;background:#fff;min-height:100vh}
+.pad{padding-left:48px;padding-right:48px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--muted)}
+header.top{padding-top:44px;padding-bottom:28px;border-bottom:1px solid #E4E7ED;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:40px;line-height:1.12;font-weight:700;max-width:660px}
+.lede{margin:0;font-size:16px;line-height:1.5;color:var(--muted);max-width:700px}
+.compare{margin:28px 48px 0;background:var(--ink);border-radius:14px;padding:26px 28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;color:#fff}
+.compare .row{display:flex;justify-content:space-between;font-size:14px;color:#D7DCE6;gap:12px}
+.compare .right{border-left:1px solid #3A4358;padding-left:28px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid3.small{gap:12px}
+button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,background .15s}
+button.card.small{padding:14px 16px;gap:6px}
+button.card:hover{border-color:var(--gold)}
+button.card:focus-visible{outline:3px solid #1E5FBF;outline-offset:2px}
+button.card.on{border:2px solid var(--gold);background:var(--cream);padding:19px 17px}
+button.card.small.on{padding:13px 15px}
+.tag{margin-top:auto;align-self:flex-start;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#F3F5F8;color:#2A3140;border:1px solid var(--line)}
+.on .tag{background:var(--gold);color:#fff;border-color:var(--gold)}
+.points{display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.45;color:#2A3140}
+.group-title{font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--muted);border-bottom:1px solid #E4E7ED;padding-bottom:6px;margin-bottom:10px}
+.price-gold{color:var(--goldInk);font-weight:700;font-size:19px;white-space:nowrap}
+.complete{margin:30px 48px 0;border:2px solid var(--gold);background:var(--ink);color:#fff;border-radius:16px;padding:26px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.btn{background:var(--gold);color:#fff;border:0;font:inherit;font-weight:700;font-size:16px;padding:14px 24px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{background:#94651F}
+.bar{position:sticky;bottom:0;background:var(--ink);color:#fff;border-top:4px solid var(--gold);padding:16px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;z-index:5}
+.bar .nudge{font-size:15px;line-height:1.45;font-weight:600;color:#E3B56A;flex:1 1 380px;text-align:right}
+.bar.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:translateY(0)}40%{transform:translateY(-4px)}100%{transform:translateY(0)}}
+.fine{font-size:11.5px;line-height:1.55;color:#5A6372}
+@media (max-width:760px){
+ .pad{padding-left:16px;padding-right:16px}
+ h1{font-size:30px}
+ .compare,.complete{margin-left:16px;margin-right:16px;grid-template-columns:1fr}
+ .compare .right{border-left:0;padding-left:0;border-top:1px solid #3A4358;padding-top:18px}
+ .grid3{grid-template-columns:1fr}
+ .bar{padding:12px 16px}
+ .bar .nudge{text-align:left;font-size:14px}
+}
+@media print{.bar{position:static}}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header class="top pad">
+<div class="eyebrow" style="letter-spacing:2px;color:var(--goldInk)">MARK · THE AI OFFICE MANAGER</div>
+<h1 class="serif">A better call center than the AI answering services — for less.</h1>
+<p class="lede">Build your own plan: start with the phones, then add any department. Click a box to add it — your total updates as you go. One flat price per location, booked straight into ServiceTitan.</p>
+</header>
+
+<section class="compare" aria-label="What others charge">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="eyebrow" style="color:#B9C2D3">WHAT THE OTHERS CHARGE — PIECE BY PIECE</div>
+<div style="font-size:14px;font-weight:600;color:#E3B56A">A typical AI call-center stack</div>
+<div class="row"><span>Inbound answering</span><span>$1,500</span></div>
+<div class="row"><span>Outbound (happy calls, win-back)</span><span>$1,000</span></div>
+<div class="row"><span>Speed-to-lead (priced by lead volume)</span><span>$500–$1,000+</span></div>
+<div class="row" style="font-size:15px;font-weight:700;color:#fff;border-top:1px solid #3A4358;padding-top:10px"><span>Per month</span><span>$3,000–$3,500</span></div>
+<div style="font-size:12.5px;line-height:1.5;color:#F0A9A0">— and still no phone quotes off your pricebook, no commercial outreach, and no tech or CSR coaching.</div>
+</div>
+<div class="right">
+<div style="font-size:14px;font-weight:600">Mark Call Center</div>
+<div style="display:flex;align-items:baseline;gap:6px"><span class="serif" style="font-size:44px;font-weight:700">$2,500</span><span style="font-size:15px;color:#B9C2D3">/mo, flat</span></div>
+<div style="font-size:14px;line-height:1.5;color:#E3B56A;font-weight:600">$500–$1,000 less — and it answers, calls out, chases every lead, quotes off your pricebook, and coaches your techs and CSRs.</div>
+</div>
+</section>
+
+<section class="pad" style="padding-top:30px;display:flex;flex-direction:column;gap:12px" aria-label="Step 1, your phones">
+<div class="eyebrow">STEP 1 · YOUR PHONES</div>
+<div class="grid3" id="tiers"></div>
+</section>
+
+<section class="pad" style="padding-top:30px;display:flex;flex-direction:column;gap:22px" aria-label="Step 2, add departments">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="eyebrow">STEP 2 · ADD ANY DEPARTMENT</div>
+<div style="font-size:14px;line-height:1.5;color:var(--muted)">Each runs inside your Mark dashboard on your own numbers, for a fraction of the person, service or software it replaces. Per location, per month.</div>
+</div>
+<div id="groups" style="display:flex;flex-direction:column;gap:22px"></div>
+</section>
+
+<section class="complete" aria-label="Mark Complete">
+<div style="display:flex;flex-direction:column;gap:8px;flex:1 1 420px">
+<div class="eyebrow" style="color:#E3B56A">OR TAKE EVERYTHING — BEST VALUE</div>
+<div class="serif" style="font-size:28px;font-weight:700">Mark Complete · $3,900/mo</div>
+<div style="font-size:14px;line-height:1.55;color:#D7DCE6">The whole call center and all 19 departments — <b style="color:#fff" id="everything"></b> a month if you bought them piece by piece. Fleet includes 5 vans; $29 per extra van.</div>
+</div>
+<button class="btn" id="takeAll" type="button"></button>
+</section>
+
+<section style="margin:18px 48px 0;border:1px solid #E2CFA8;background:var(--sand);border-radius:12px;padding:16px 22px;text-align:center" class="onb">
+<div style="font-size:16px">One-time onboarding · <b style="color:var(--goldInk)">$1,000</b></div>
+<div style="font-size:13px;color:var(--muted);line-height:1.5;margin-top:4px">Full setup, ServiceTitan integration and training — and your monthly rate doesn’t start until you’re live.</div>
+</section>
+
+<section class="pad" style="padding-top:28px;padding-bottom:20px;margin-top:28px;border-top:1px solid #E4E7ED;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
+<div class="serif" style="font-size:21px;font-weight:700;line-height:1.35;max-width:470px">See Mark handle a live call — then find out you were talking to it the whole time.</div>
+<a class="btn" href="https://bookings.cloud.microsoft/book/MarkAIOfficeManager@tdgextmail.onmicrosoft.com/" target="_blank" rel="noopener">Book a Demo</a>
+</section>
+<p class="fine pad" style="margin:0;padding-bottom:24px">Flat monthly rate per location — no per-minute, per-call or per-seat fees (Fleet is priced by van over 5). Competitor and “replaces” figures are typical published 2026 rates, shown for comparison; features vary by vendor. Ad spend is paid to the ad platforms and is not included. Mark The AI Office Manager, LLC.</p>
+
+<div class="bar" id="bar" role="status" aria-live="polite">
+<div>
+<div style="font-size:12px;font-weight:700;letter-spacing:1.4px;color:#B9C2D3">YOUR PLAN · <span id="count"></span></div>
+<div style="display:flex;align-items:baseline;gap:6px"><span class="serif" style="font-size:32px;font-weight:700" id="total"></span><span style="font-size:14px;color:#B9C2D3">/mo</span></div>
+</div>
+<div class="nudge" id="nudge"></div>
+</div>
+</main>
+
+<script>
+(function () {
+  var COMPLETE = 3900;
+  var TIERS = [
+    { eyebrow: 'START HERE', name: 'Inbound', price: 1000, add: false, lead: 'Every call answered — better than their inbound, for less.',
+      points: ['Answers every call 24/7 — no voicemail', 'Greets returning callers by name, pulls their history', 'Qualifies the job and sizes the crew', 'Books straight into ServiceTitan', 'Service-area check, cancellations and reschedules', 'Five languages, every call recorded and transcribed', 'Pulls in photos the caller texts mid-call'] },
+    { eyebrow: 'WORK YOUR BOOK', name: 'Outbound', price: 800, add: true, lead: 'Add to Inbound — Mark calls out for you:',
+      points: ['Happy calls after every job', 'Review requests to the right customers', 'Rebooking and win-back of lapsed customers', 'Unsold-estimate recovery — text first, then call', 'Membership follow-ups and renewals', 'Day-before appointment confirmations'] },
+    { eyebrow: 'THE WHOLE CALL CENTER', name: 'Mark Call Center', price: 700, add: true, lead: 'Add to Inbound + Outbound:',
+      points: ['Speed-to-lead — calls and texts every new lead within a minute (Google, Angi, Home Depot, your website)', 'All outbound, including commercial intro calls to property managers and businesses', 'Phone quotes off your pricebook — permits and financing built in', 'Tech coaching — every field visit scored, Rilla-style', 'CSR coaching — every office call scored and coached'] }
+  ];
+  var GROUPS = [
+    { title: 'RUN THE BUSINESS FROM YOUR PHONE', items: [
+      ['ask', 'Ask Mark', 149, 'Ask anything about your business in plain English — answered from your own numbers.', ''],
+      ['brief', 'Morning Briefing', 49, 'Every morning: today’s jobs, who’s out, money owed, and what needs you.', ''],
+      ['orders', 'Owner Orders', 79, 'Text Mark what you need done — he does it and tells you when it’s done.', ''] ] },
+    { title: 'MONEY', items: [
+      ['books', 'Books', 495, 'QuickBooks kept clean, reconciliation prepped, sales tax rolled up — and every overdue invoice chased by text, email and phone.', 'Replaces a bookkeeper: $300–$700+/mo'],
+      ['costing', 'Job Costing', 149, 'The real profit on every job — labor, materials and receipts.', ''],
+      ['payroll', 'Payroll', 199, 'GPS-checked timesheets and break checks; approved hours sent to ADP or Paychex.', 'Replaces GPS time-tracking software'],
+      ['insurance', 'Insurance', 99, 'Tracks your policies and certificates, shops carriers, and helps you apply.', 'COI software alone: $67–$200/mo'] ] },
+    { title: 'MARKETING AND SALES', items: [
+      ['campaigns', 'Campaigns', 299, 'Win-back, thank-you, seasonal and holiday email and text campaigns that send themselves.', ''],
+      ['ads', 'Ad Manager', 495, 'Builds and runs your ad campaigns from the dashboard — you approve, Mark launches. Plus ad spend.', 'Agencies: $750+/mo or 10–20% of spend'],
+      ['seo', 'SEO', 399, 'Google Business Profile posts, rank tracking and a monthly report.', 'Local SEO agencies: $500–$1,000+/mo'],
+      ['members', 'Membership Sales', 299, 'Sells and e-signs memberships on the call, schedules the year’s visits, reminds renewals.', ''] ] },
+    { title: 'IN THE FIELD', items: [
+      ['fleet', 'Fleet + Spiffs', 249, 'Live van and iPad tracking, speeding alerts, and your tech and CSR spiffs tracked. Includes 5 vans; $29 per extra van.', 'GPS tracking alone: $25–$45 per van'],
+      ['late', 'Running Late', 99, 'Checks with the tech when a job runs long and gives the next customer an honest heads-up.', ''],
+      ['photos', 'Job Photos', 99, 'Before and after photos on every visit — reminders, a thank-you when they’re in, write-ups when they’re not.', ''],
+      ['permits', 'Permit Tracking', 149, 'Every permit from pulled to final inspection; holds the invoice until it passes.', ''],
+      ['tools', 'Tool Crib', 99, 'Who has which shop tool — checked out and back in by text.', 'Tool-tracking software: $100/mo + $10 per user'],
+      ['subs', 'Subcontractor Booking', 249, 'Calls and schedules your subs, and checks their insurance and license before they work.', ''] ] },
+    { title: 'PEOPLE AND COMMERCIAL', items: [
+      ['hr', 'HR Department', 599, 'Your whole HR office: hiring from first text to interview, write-ups, awards, terminations, every form e-signed, and every employee’s file kept.', 'HR services alone: $299–$699/mo — before hiring software'],
+      ['commercial', 'Commercial Accounts', 249, 'Work orders, POs, not-to-exceed approvals, tenant texts and monthly statements.', ''] ] }
+  ];
+  var ALL = [].concat.apply([], GROUPS.map(function (g) { return g.items; }));
+  var CALL = TIERS.reduce(function (n, t) { return n + t.price; }, 0);
+  var EVERYTHING = CALL + ALL.reduce(function (n, i) { return n + i[2]; }, 0);
+  var st = { level: 3, picked: {}, complete: false };
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function allPicked() { var p = {}; ALL.forEach(function (i) { p[i[0]] = true; }); return p; }
+  function isOn(k) { return st.complete || !!st.picked[k]; }
+
+  /* the boxes are drawn once; a click only changes which are on and the total */
+  var tiersEl = document.getElementById('tiers'), running = 0;
+  TIERS.forEach(function (t, i) {
+    running += t.price;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'card';
+    b.innerHTML = '<div class="eyebrow" style="font-size:11.5px;color:var(--goldInk)">' + t.eyebrow + '</div>'
+      + '<div class="serif" style="font-size:22px;font-weight:700">' + esc(t.name) + '</div>'
+      + '<div style="display:flex;align-items:baseline;gap:4px"><span class="serif" style="font-size:34px;font-weight:700">' + (t.add ? '+' : '') + money(t.price) + '</span><span style="font-size:14px;color:var(--muted)">/mo</span></div>'
+      + '<div style="font-size:12.5px;color:var(--muted)">' + (t.add ? '= ' + money(running) + ' with everything before it' : 'The easy first step') + '</div>'
+      + '<div style="font-size:13px;font-weight:600;line-height:1.45">' + esc(t.lead) + '</div>'
+      + '<div class="points">' + t.points.map(function (p) { return '<div>✓ ' + esc(p) + '</div>'; }).join('') + '</div>'
+      + '<div class="tag"></div>';
+    b.addEventListener('click', function () {
+      var level = st.complete ? 3 : st.level;
+      if (st.complete) { st.picked = allPicked(); st.complete = false; }
+      st.level = (i + 1 === level) ? i : i + 1;
+      draw();
+    });
+    t.el = b; tiersEl.appendChild(b);
+  });
+  var groupsEl = document.getElementById('groups');
+  GROUPS.forEach(function (g) {
+    var wrap = document.createElement('div');
+    wrap.innerHTML = '<div class="group-title">' + g.title + '</div>';
+    var grid = document.createElement('div'); grid.className = 'grid3 small';
+    g.items.forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'card small';
+      b.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-weight:700;font-size:15px">' + esc(it[1]) + '</span><span class="serif price-gold">' + money(it[2]) + '</span></div>'
+        + '<div style="font-size:12.5px;line-height:1.45;color:#2A3140">' + esc(it[3]) + '</div>'
+        + (it[4] ? '<div style="font-size:11.5px;line-height:1.4;color:#5A6372">' + esc(it[4]) + '</div>' : '')
+        + '<div class="tag"></div>';
+      b.addEventListener('click', function () {
+        var on = isOn(it[0]);
+        if (st.complete) { st.picked = allPicked(); st.complete = false; st.level = 3; }
+        st.picked[it[0]] = !on;
+        draw();
+      });
+      it.el = b; grid.appendChild(b);
+    });
+    wrap.appendChild(grid); groupsEl.appendChild(wrap);
+  });
+  document.getElementById('everything').textContent = money(EVERYTHING);
+  document.getElementById('takeAll').addEventListener('click', function () {
+    if (st.complete) { st.complete = false; st.picked = {}; } else { st.complete = true; st.level = 3; }
+    draw();
+  });
+
+  function draw() {
+    var level = st.complete ? 3 : st.level;
+    TIERS.forEach(function (t, i) { var on = i < level; t.el.classList.toggle('on', on); t.el.setAttribute('aria-pressed', on); t.el.querySelector('.tag').textContent = on ? '✓ In your plan' : '+ Add'; });
+    ALL.forEach(function (it) { var on = isOn(it[0]); it.el.classList.toggle('on', on); it.el.setAttribute('aria-pressed', on); it.el.querySelector('.tag').textContent = on ? '✓ Added' : '+ Add'; });
+    var phones = TIERS.slice(0, level).reduce(function (n, t) { return n + t.price; }, 0);
+    var on = ALL.filter(function (i) { return isOn(i[0]); });
+    var pieces = phones + on.reduce(function (n, i) { return n + i[2]; }, 0);
+    var count = (level ? 1 : 0) + on.length, total, nudge;
+    if (st.complete) { total = COMPLETE; nudge = 'Mark Complete: everything for ' + money(COMPLETE) + ' instead of ' + money(EVERYTHING) + '. You save ' + money(EVERYTHING - COMPLETE) + ' a month.'; }
+    else if (!count) { total = 0; nudge = 'Click any box to start building your plan.'; }
+    else if (pieces < COMPLETE) { total = pieces; nudge = 'You’re only ' + money(COMPLETE - pieces) + ' away from the entire package — every department — for ' + money(COMPLETE) + ' instead of ' + money(EVERYTHING) + '.'; }
+    else { total = pieces; nudge = 'Stop — you’re past ' + money(COMPLETE) + '. Get everything for ' + money(COMPLETE) + ' instead of ' + money(pieces) + ' and save ' + money(pieces - COMPLETE) + ' a month.'; }
+    document.getElementById('total').textContent = money(total);
+    document.getElementById('nudge').textContent = nudge;
+    document.getElementById('count').textContent = st.complete ? 'MARK COMPLETE' : (count + (count === 1 ? ' PIECE' : ' PIECES'));
+    document.getElementById('takeAll').textContent = st.complete ? '✓ Everything selected' : 'Get everything for $3,900';
+    var bar = document.getElementById('bar'); bar.classList.remove('pop'); void bar.offsetWidth; bar.classList.add('pop');
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
