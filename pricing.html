@@ -26,6 +26,7 @@ h1{margin:0;font-size:40px;line-height:1.12;font-weight:700;max-width:660px}
 .compare .right{border-left:1px solid #3A4358;padding-left:28px;display:flex;flex-direction:column;gap:10px;justify-content:center}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .grid3.small{gap:12px}
+.grid3 .card.wide{grid-column:span 2}
 button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,background .15s}
 button.card.small{padding:14px 16px;gap:6px}
 button.card:hover{border-color:var(--gold)}
@@ -68,6 +69,7 @@ button.line:not(.on) .amt{color:#9AA3B2;text-decoration:line-through}
  .compare,.complete{margin-left:16px;margin-right:16px;grid-template-columns:1fr}
  .compare .right{border-left:0;padding-left:0;border-top:1px solid #3A4358;padding-top:18px}
  .grid3{grid-template-columns:1fr}
+ .grid3 .card.wide{grid-column:auto}
  .grid4{grid-template-columns:1fr 1fr}
  .bar{padding:12px 16px}
  .bar .nudge{text-align:left;font-size:14px}
@@ -247,8 +249,12 @@ button.line:not(.on) .amt{color:#9AA3B2;text-decoration:line-through}
     var wrap = document.createElement('div');
     wrap.innerHTML = '<div class="group-title">' + g.title + '</div>';
     var grid = document.createElement('div'); grid.className = 'grid3 small';
-    g.items.forEach(function (it) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'card small';
+    /* every row full, no gaps: with 2 left over the first card is wide; with 1 left over the first and the last are wide */
+    var n = g.items.length, wide = {};
+    if (n % 3 === 2) wide[0] = true;
+    if (n % 3 === 1 && n >= 4) { wide[0] = true; wide[n - 1] = true; }
+    g.items.forEach(function (it, ix) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'card small' + (wide[ix] ? ' wide' : '');
       b.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-weight:700;font-size:15px">' + esc(it[1]) + '</span><span class="serif price-gold">' + money(it[2]) + '</span></div>'
         + '<div style="font-size:12.5px;line-height:1.45;color:#2A3140">' + esc(it[3]) + '</div>'
         + (it[4] ? '<div style="font-size:11.5px;line-height:1.4;color:#5A6372">' + esc(it[4]) + '</div>' : '')
