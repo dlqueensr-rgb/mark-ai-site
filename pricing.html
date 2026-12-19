@@ -63,6 +63,8 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
 .demo-btn.playing{background:var(--ink);color:#fff;border-color:var(--ink)}
 .demo-cap{font-size:13px;line-height:1.5;color:var(--goldInk);font-style:italic;min-height:0;max-height:0;overflow:hidden;transition:max-height .2s,margin .2s}
 .demo-cap.on{max-height:120px;margin-top:4px}
+.feat-row.lit{background:var(--sand);border-radius:8px;margin:0 -8px;padding:3px 8px;font-weight:700;color:var(--ink);transition:background .15s}
+.feat-row.lit .ck{color:var(--gold)}
 .state{padding:40px 48px;text-align:center;color:var(--muted);font-size:15px}
 .ask{margin:34px 48px 0;border:1px solid var(--line);border-radius:14px;background:var(--sand);padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .ask .t{font-size:17px;font-weight:700}
@@ -160,7 +162,7 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
     var badge = (p.badge || '').trim();
     var ribbon = badge ? '<div class="ribbon">' + esc(badge) + '</div>' : '';
     var feats = featList(p.features).slice(0, 7);
-    var featsHtml = feats.length ? '<div class="feats">' + feats.map(function (f) { return '<div><span class="ck">\u2713</span><span>' + esc(f) + '</span></div>'; }).join('') + '</div>' : '';
+    var featsHtml = feats.length ? '<div class="feats">' + feats.map(function (f) { return '<div class="feat-row" data-tier="' + esc(p.tier) + '"><span class="ck">\u2713</span><span>' + esc(f) + '</span></div>'; }).join('') + '</div>' : '';
 
     // Custom tier (no monthly price, e.g. Enterprise) -> no number, "let's talk"
     if (p.monthly_price == null) {
@@ -226,7 +228,26 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
   document.getElementById('mBtn').addEventListener('click', function () { setPeriod('monthly'); });
   document.getElementById('aBtn').addEventListener('click', function () { setPeriod('annual'); });
 
-  // ---- inline demo player: plays a tier's narrated tour in Mark's voice, captioning each segment on its card ----
+  // ---- as Mark names a feature, light up the matching bullet on the card (word-overlap match) ----
+  var STOP = { a:1,an:1,the:1,and:1,or:1,i:1,you:1,your:1,every:1,in:1,on:1,of:1,to:1,for:1,it:1,is:1,are:1,that:1,this:1,with:1,me:1,my:1,we:1,our:1,they:1,them:1,so:1,all:1,no:1,up:1,out:1,get:1,just:1,one:1,plus:1,everything:1 };
+  function words(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2 && !STOP[w]; }); }
+  function wmatch(a, b) { return a === b || (a.length >= 4 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); }  // stem-ish: book~books, greet~greets
+  function clearLit() { var ls = document.querySelectorAll('.feat-row.lit'); for (var i = 0; i < ls.length; i++) ls[i].classList.remove('lit'); }
+  function litFeature(tier, segText) {
+    clearLit();
+    var rows = document.querySelectorAll('.feat-row[data-tier="' + tier + '"]');
+    if (!rows.length) return;
+    var sw = words(segText); if (!sw.length) return;
+    var best = null, bestScore = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var fw = words(rows[i].textContent), score = 0;
+      for (var s = 0; s < sw.length; s++) { for (var j = 0; j < fw.length; j++) { if (wmatch(sw[s], fw[j])) { score++; break; } } }
+      if (score > bestScore) { bestScore = score; best = rows[i]; }
+    }
+    if (best && bestScore >= 2) best.classList.add('lit');   // ignore intro/close lines (weak overlap)
+  }
+
+  // ---- inline demo player: plays a tier's narrated tour in Mark's voice, captioning + lighting each segment ----
   function stopDemo() {
     if (audio) { audio.pause(); try { audio.currentTime = 0; } catch (e) {} }
     if (playingTier) {
@@ -234,6 +255,7 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
       if (b) { b.textContent = '\u25B6 Hear Mark on this plan'; b.classList.remove('playing'); }
       var c = document.getElementById('cap-' + playingTier); if (c) { c.textContent = ''; c.classList.remove('on'); }
     }
+    clearLit();
     playingTier = null; playIdx = 0;
   }
   function playSeg() {
@@ -241,6 +263,7 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
     if (playIdx >= list.length) { stopDemo(); return; }
     var seg = list[playIdx];
     var c = document.getElementById('cap-' + playingTier); if (c) { c.textContent = seg.text; c.classList.add('on'); }
+    litFeature(playingTier, seg.text);
     audio.src = DEMO_AUDIO + '/' + seg.file;
     audio.play().catch(function () { stopDemo(); });
   }
