@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Help Center — Mark AI</title>
+<meta name="description" content="Mark AI help center: ask Mark support anything, or browse the docs on how Mark answers, books, prices, and bills." />
+<link rel="icon" href="/assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .help-hero{background:#0f1b30;color:#fff;padding:54px 0 42px;}
+  .help-hero .kick{color:#c9d6ea;font-size:17px;margin:8px 0 0;max-width:640px;}
+  .help-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start;}
+  @media(max-width:860px){.help-grid{grid-template-columns:1fr;}}
+  /* chat */
+  .chat{background:#fff;border:1px solid #e4e9f2;border-radius:16px;box-shadow:0 24px 56px -30px rgba(19,36,64,.28);display:flex;flex-direction:column;overflow:hidden;position:sticky;top:18px;}
+  .chat-hd{background:#12233f;color:#fff;padding:15px 18px;font-weight:700;display:flex;align-items:center;gap:9px;}
+  .chat-hd .dot{width:9px;height:9px;border-radius:50%;background:#48d597;box-shadow:0 0 0 3px rgba(72,213,151,.25);}
+  .chat-log{padding:16px;display:flex;flex-direction:column;gap:11px;min-height:230px;max-height:440px;overflow-y:auto;}
+  .msg{max-width:88%;padding:10px 13px;border-radius:13px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;}
+  .msg.u{align-self:flex-end;background:#12233f;color:#fff;border-bottom-right-radius:4px;}
+  .msg.m{align-self:flex-start;background:#eef2f9;color:#1b2740;border-bottom-left-radius:4px;}
+  .msg.m b{color:#0f1b30;}
+  .chat-in{display:flex;gap:8px;padding:12px;border-top:1px solid #eef2f9;}
+  .chat-in input{flex:1;min-width:0;font-size:15px;padding:11px 13px;border:1px solid #d8e0ee;border-radius:10px;font-family:inherit;}
+  .chat-in button{background:#C08A1E;color:#fff;border:0;border-radius:10px;padding:0 18px;font-weight:700;cursor:pointer;font-size:15px;}
+  .chat-in button:disabled{opacity:.55;cursor:default;}
+  .chat-sug{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 14px;}
+  .chat-sug button{background:#f3f6fb;border:1px solid #e4e9f2;border-radius:20px;padding:6px 12px;font-size:12.5px;color:#3a4a66;cursor:pointer;}
+  /* docs */
+  .docs h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#8795ab;margin:22px 0 10px;}
+  .doc{border:1px solid #e4e9f2;border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff;}
+  .doc summary{cursor:pointer;padding:14px 16px;font-weight:600;color:#12233f;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+  .doc summary::-webkit-details-marker{display:none;}
+  .doc summary::after{content:"+";color:#C08A1E;font-weight:700;font-size:18px;}
+  .doc[open] summary::after{content:"\2212";}
+  .doc .body{padding:0 16px 16px;color:#3a4a66;font-size:14.5px;line-height:1.6;}
+  .help-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
+  .help-cta a{text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px;border-radius:10px;}
+  .help-cta .primary{background:#12233f;color:#fff;}
+  .help-cta .ghost{border:1px solid #d8e0ee;color:#12233f;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brandmark" href="/"><img class="logo-mark" src="/assets/logo.png" alt="Mark ai — AI Office Manager"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="/#how">How it works</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/support.html">Help Center</a>
+      <a href="/#why">Why Mark</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/MarkAIOfficeManager@tdgextmail.onmicrosoft.com/?ismsaljsauthenabled" target="_blank" rel="noopener">Book a demo</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="help-hero">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#C9A94A;">Help Center</span>
+    <h1 style="color:#fff;margin:6px 0 0;">Ask Mark anything.</h1>
+    <p class="kick">Support, day or night — no tickets, no waiting. Ask Mark a question about how it works, how to set something up, or billing. Or browse the docs below.</p>
+  </div>
+</section>
+
+<section class="prose-wrap" style="padding-top:34px;">
+  <div class="wrap help-grid">
+    <div class="docs">
+      <div class="help-cta">
+        <a class="primary" href="/pricing.html">See pricing</a>
+        <a class="ghost" href="https://bookings.cloud.microsoft/book/MarkAIOfficeManager@tdgextmail.onmicrosoft.com/?ismsaljsauthenabled" target="_blank" rel="noopener">Book a demo</a>
+      </div>
+      <div id="docList"><p class="muted" style="color:#8795ab;">Loading docs…</p></div>
+    </div>
+
+    <div class="chat">
+      <div class="chat-hd"><span class="dot"></span> Mark Support</div>
+      <div class="chat-log" id="log">
+        <div class="msg m">Hi, I'm Mark. Ask me anything about how Mark works, setup, or billing — I'll answer right away.</div>
+      </div>
+      <div class="chat-sug" id="sug">
+        <button>How does Mark price estimates?</button>
+        <button>How do I connect ServiceTitan?</button>
+        <button>How does billing work?</button>
+      </div>
+      <form class="chat-in" id="form">
+        <input id="q" placeholder="Ask Mark a question…" autocomplete="off" />
+        <button type="submit" id="send">Ask</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <a class="brandmark" href="/"><img class="logo-full" src="/assets/logo.png" alt="Mark ai — AI Office Manager"></a>
+    <div>The AI office manager for home services.</div>
+    <div>© 2026 Mark AI</div>
+  </div>
+  <div class="wrap foot-legal">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/about.html">About Us</a>
+      <a href="/contact.html">Contact Us</a>
+      <a href="/terms.html">Terms &amp; Conditions</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  var API = 'https://newmark.markaiofficehq.com';
+  var menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+  if(menuBtn){menuBtn.addEventListener('click',function(){navLinks.classList.toggle('open');});}
+
+  // docs
+  var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  fetch(API+'/support-docs').then(function(r){return r.json();}).then(function(j){
+    var docs=(j&&j.docs)||[]; var byCat={}; var order=[];
+    docs.forEach(function(d){ if(!byCat[d.category]){byCat[d.category]=[];order.push(d.category);} byCat[d.category].push(d); });
+    var html=order.map(function(cat){
+      return '<h2>'+esc(cat)+'</h2>'+byCat[cat].map(function(d){
+        return '<details class="doc"><summary>'+esc(d.title)+'</summary><div class="body">'+esc(d.body)+'</div></details>';
+      }).join('');
+    }).join('');
+    document.getElementById('docList').innerHTML = html || '<p class="muted">Docs are being updated — ask Mark on the right in the meantime.</p>';
+  }).catch(function(){ document.getElementById('docList').innerHTML='<p class="muted">Ask Mark on the right — the docs list is unavailable right now.</p>'; });
+
+  // chat
+  var log=document.getElementById('log'),form=document.getElementById('form'),input=document.getElementById('q'),send=document.getElementById('send');
+  function add(cls,text){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+  function ask(text){
+    if(!text.trim())return; add('u',text); input.value=''; send.disabled=true;
+    var thinking=add('m','…');
+    fetch(API+'/support-ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:text})})
+      .then(function(r){return r.json();})
+      .then(function(j){ thinking.textContent = (j&&j.ok&&j.answer) ? j.answer : (j&&j.error==='rate_limited' ? 'One moment — give it a few seconds and ask again.' : 'Sorry, I had trouble answering that just now. Please try again.'); send.disabled=false; log.scrollTop=log.scrollHeight; })
+      .catch(function(){ thinking.textContent='Sorry, I could not reach support just now. Please try again.'; send.disabled=false; });
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);});
+  document.getElementById('sug').addEventListener('click',function(e){if(e.target.tagName==='BUTTON')ask(e.target.textContent);});
+</script>
+
+</body>
+</html>
