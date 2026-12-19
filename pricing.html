@@ -149,11 +149,28 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
   }
 
   function card(p) {
+    var badge = (p.badge || '').trim();
+    var ribbon = badge ? '<div class="ribbon">' + esc(badge) + '</div>' : '';
+    var feats = featList(p.features).slice(0, 7);
+    var featsHtml = feats.length ? '<div class="feats">' + feats.map(function (f) { return '<div><span class="ck">\u2713</span><span>' + esc(f) + '</span></div>'; }).join('') + '</div>' : '';
+
+    // Custom tier (no monthly price, e.g. Enterprise) -> no number, "let's talk"
+    if (p.monthly_price == null) {
+      return '<div class="plan' + (badge ? ' feature' : '') + '">' + ribbon
+        + '<div class="name serif">' + esc(p.display_name || p.tier) + '</div>'
+        + '<div class="tagline">' + esc(p.tagline || '') + '</div>'
+        + '<div class="price"><span class="amt serif" style="font-size:30px">Custom</span></div>'
+        + '<div class="billed">Priced to your operation</div>'
+        + featsHtml
+        + '<div class="onb">Tell us what you need and we\u2019ll build the plan around it.</div>'
+        + '<a class="btn go" href="' + DEMO_URL + '" target="_blank" rel="noopener">Let\u2019s talk</a>'
+        + '</div>';
+    }
+
     var selfServe = (p.onboarding_fee == null);          // self-serve tiers have no onboarding fee -> start instantly
     var annual = Number(p.annual_price) || 0, monthly = Number(p.monthly_price) || 0;
     var showMonthly = period === 'monthly' || !annual;
     var perMo = showMonthly ? monthly : annual / 12;
-    var feats = featList(p.features).slice(0, 7);
     var minsTxt = (p.included_minutes != null)
       ? '<div class="mins"><b>' + Number(p.included_minutes).toLocaleString('en-US') + ' talk minutes</b> included each month'
         + (p.overage_per_min != null ? ', then ' + centsPerMin(p.overage_per_min) : '') + '.</div>'
@@ -164,15 +181,13 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
     var cta = selfServe
       ? '<a class="btn go" href="' + SIGNUP_URL + '">Start ' + esc(p.display_name || '') + '</a>'
       : '<a class="btn go" href="' + DEMO_URL + '" target="_blank" rel="noopener">Book a call</a>';
-    var feature = /complete/i.test(p.tier || '');
-    return '<div class="plan' + (feature ? ' feature' : '') + '">'
-      + (feature ? '<div class="ribbon">EVERYTHING</div>' : '')
+    return '<div class="plan' + (badge ? ' feature' : '') + '">' + ribbon
       + '<div class="name serif">' + esc(p.display_name || p.tier) + '</div>'
       + '<div class="tagline">' + esc(p.tagline || '') + '</div>'
       + '<div class="price"><span class="amt serif">' + money(perMo) + '</span><span class="per">/mo</span></div>'
       + '<div class="billed">' + (showMonthly ? '&nbsp;' : 'billed annually (' + money(annual) + ') \u2014 2 months free') + '</div>'
       + minsTxt
-      + (feats.length ? '<div class="feats">' + feats.map(function (f) { return '<div><span class="ck">\u2713</span><span>' + esc(f) + '</span></div>'; }).join('') + '</div>' : '')
+      + featsHtml
       + onbTxt
       + cta
       + '</div>';
