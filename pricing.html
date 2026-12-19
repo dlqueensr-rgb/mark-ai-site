@@ -58,6 +58,11 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
 .onb{font-size:12.5px;line-height:1.45;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
 .onb b{color:var(--ink)}
 .plan .go{margin-top:4px}
+.demo-btn{margin-top:8px;background:#fff;color:var(--ink);border:1px solid var(--line);font:inherit;font-weight:700;font-size:14px;padding:11px 16px;border-radius:10px;cursor:pointer;width:100%}
+.demo-btn:hover{background:#F3F5F8}
+.demo-btn.playing{background:var(--ink);color:#fff;border-color:var(--ink)}
+.demo-cap{font-size:13px;line-height:1.5;color:var(--goldInk);font-style:italic;min-height:0;max-height:0;overflow:hidden;transition:max-height .2s,margin .2s}
+.demo-cap.on{max-height:120px;margin-top:4px}
 .state{padding:40px 48px;text-align:center;color:var(--muted);font-size:15px}
 .ask{margin:34px 48px 0;border:1px solid var(--line);border-radius:14px;background:var(--sand);padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .ask .t{font-size:17px;font-weight:700}
@@ -133,8 +138,11 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
   var PLANS_URL = 'https://newmark.markaiofficehq.com/plans';
   var SIGNUP_URL = 'https://markaioffice.com/signup';
   var DEMO_URL = 'https://bookings.cloud.microsoft/book/MarkAIOfficeManager@tdgextmail.onmicrosoft.com/';
+  var DEMO_AUDIO = 'https://newmark.markaiofficehq.com/demo-audio';   // Mark's narrated per-tier tours
   var period = 'annual';          // default to annual so the lower headline price shows first
   var plans = [];
+  var tours = {};                 // manifest: tier -> [{ i, text, file }]
+  var audio = null, playingTier = null, playIdx = 0;
 
   function money(n) { return '$' + Math.round(Number(n)).toLocaleString('en-US'); }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -181,6 +189,12 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
     var cta = selfServe
       ? '<a class="btn go" href="' + SIGNUP_URL + '">Start ' + esc(p.display_name || '') + '</a>'
       : '<a class="btn go" href="' + DEMO_URL + '" target="_blank" rel="noopener">Book a call</a>';
+    // "Hear Mark on this plan" - plays that tier's narrated tour inline (only shown once the voice manifest has it)
+    var hasTour = tours[p.tier] && tours[p.tier].length;
+    var demoBtn = hasTour
+      ? '<button type="button" class="demo-btn" data-tier="' + esc(p.tier) + '">\u25B6 Hear Mark on this plan</button>'
+        + '<div class="demo-cap" id="cap-' + esc(p.tier) + '"></div>'
+      : '';
     return '<div class="plan' + (badge ? ' feature' : '') + '">' + ribbon
       + '<div class="name serif">' + esc(p.display_name || p.tier) + '</div>'
       + '<div class="tagline">' + esc(p.tagline || '') + '</div>'
@@ -189,6 +203,7 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
       + minsTxt
       + featsHtml
       + onbTxt
+      + demoBtn
       + cta
       + '</div>';
   }
@@ -210,6 +225,45 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
   }
   document.getElementById('mBtn').addEventListener('click', function () { setPeriod('monthly'); });
   document.getElementById('aBtn').addEventListener('click', function () { setPeriod('annual'); });
+
+  // ---- inline demo player: plays a tier's narrated tour in Mark's voice, captioning each segment on its card ----
+  function stopDemo() {
+    if (audio) { audio.pause(); try { audio.currentTime = 0; } catch (e) {} }
+    if (playingTier) {
+      var b = document.querySelector('.demo-btn[data-tier="' + playingTier + '"]');
+      if (b) { b.textContent = '\u25B6 Hear Mark on this plan'; b.classList.remove('playing'); }
+      var c = document.getElementById('cap-' + playingTier); if (c) { c.textContent = ''; c.classList.remove('on'); }
+    }
+    playingTier = null; playIdx = 0;
+  }
+  function playSeg() {
+    var list = tours[playingTier] || [];
+    if (playIdx >= list.length) { stopDemo(); return; }
+    var seg = list[playIdx];
+    var c = document.getElementById('cap-' + playingTier); if (c) { c.textContent = seg.text; c.classList.add('on'); }
+    audio.src = DEMO_AUDIO + '/' + seg.file;
+    audio.play().catch(function () { stopDemo(); });
+  }
+  function playTier(tier) {
+    if (!tours[tier] || !tours[tier].length) return;
+    if (!audio) { audio = new Audio(); audio.addEventListener('ended', function () { playIdx++; playSeg(); }); }
+    if (playingTier === tier) { stopDemo(); return; }      // clicking the playing tier stops it
+    stopDemo();
+    playingTier = tier; playIdx = 0;
+    var b = document.querySelector('.demo-btn[data-tier="' + tier + '"]');
+    if (b) { b.textContent = '\u25A0 Stop'; b.classList.add('playing'); }
+    playSeg();
+  }
+  document.getElementById('plans-grid').addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.demo-btn') : null;
+    if (b && b.getAttribute('data-tier')) playTier(b.getAttribute('data-tier'));
+  });
+
+  // load Mark's narration manifest (if the endpoint is up); re-render so the demo buttons appear
+  fetch(DEMO_AUDIO + '/manifest.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (m) { tours = m || {}; if (plans.length) render(); })
+    .catch(function () { tours = {}; });
 
   fetch(PLANS_URL, { cache: 'no-store' })
     .then(function (r) { return r.json(); })
