@@ -28,6 +28,10 @@
   .chat-in input{flex:1;min-width:0;font-size:15px;padding:11px 13px;border:1px solid #d8e0ee;border-radius:10px;font-family:inherit;}
   .chat-in button{background:#C08A1E;color:#fff;border:0;border-radius:10px;padding:0 18px;font-weight:700;cursor:pointer;font-size:15px;}
   .chat-in button:disabled{opacity:.55;cursor:default;}
+  #mic{padding:0 13px;display:flex;align-items:center;justify-content:center;}
+  #mic svg{width:20px;height:20px;}
+  #mic.listening{background:#d4252a;animation:micpulse 1.2s ease-in-out infinite;}
+  @keyframes micpulse{0%,100%{opacity:1}50%{opacity:.55}}
   .chat-sug{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 14px;}
   .chat-sug button{background:#f3f6fb;border:1px solid #e4e9f2;border-radius:20px;padding:6px 12px;font-size:12.5px;color:#3a4a66;cursor:pointer;}
   /* docs */
@@ -92,6 +96,7 @@
       </div>
       <form class="chat-in" id="form">
         <input id="q" placeholder="Ask Mark a question…" autocomplete="off" />
+        <button type="button" id="mic" aria-label="Speak your question" title="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
         <button type="submit" id="send">Ask</button>
       </form>
     </div>
@@ -145,6 +150,18 @@
   }
   form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);});
   document.getElementById('sug').addEventListener('click',function(e){if(e.target.tagName==='BUTTON')ask(e.target.textContent);});
+
+  // voice input - talk instead of type (Web Speech API; Chrome/Edge). Shown only where the browser supports it.
+  var mic=document.getElementById('mic'), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(mic&&SR){
+    mic.hidden=false;
+    var rec=new SR(); rec.lang='en-US'; rec.interimResults=true; rec.continuous=false; var listening=false, finalText='';
+    mic.addEventListener('click',function(){ if(listening){rec.stop();return;} finalText=''; try{rec.start();}catch(e){} });
+    rec.onstart=function(){ listening=true; mic.classList.add('listening'); input.placeholder='Listening… tap the mic to stop'; };
+    rec.onresult=function(e){ var interim=''; for(var i=e.resultIndex;i<e.results.length;i++){ if(e.results[i].isFinal) finalText+=e.results[i][0].transcript; else interim+=e.results[i][0].transcript; } input.value=(finalText+interim).trim(); };
+    rec.onerror=function(){};
+    rec.onend=function(){ listening=false; mic.classList.remove('listening'); input.placeholder='Ask Mark a question…'; var v=input.value.trim(); if(v) ask(v); };
+  }
 </script>
 
 </body>
