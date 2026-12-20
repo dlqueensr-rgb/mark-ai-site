@@ -142,8 +142,9 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
   var SIGNUP_URL = 'https://markaioffice.com/signup';
   var DEMO_URL = 'https://bookings.cloud.microsoft/book/MarkAIOfficeManager@tdgextmail.onmicrosoft.com/';
   var DEMO_AUDIO = 'https://newmark.markaiofficehq.com/demo-audio';   // Mark's narrated per-tier tours
-  var DASH_TOUR = { starter: true, capture: true, growth: true, callcenter: true };   // tiers with a full guided dashboard tour (grows as tours are built)
-  var DASH_OFFICE = { starter: '__demo__', capture: '__demo_capture__', growth: '__demo_growth__', callcenter: '__demo_callcenter__' }; // each tour runs on its own tier's demo office
+  var DASH_TOUR = { starter: true, capture: true, growth: true, callcenter: true, complete: true };   // tiers with a guided dashboard tour / overview (grows as tours are built)
+  var DASH_OFFICE = { starter: '__demo__', capture: '__demo_capture__', growth: '__demo_growth__', callcenter: '__demo_callcenter__', complete: '__demo_callcenter__' }; // each tour runs on its tier's demo office; Complete is a book-to-see overview, so it reuses a mount office
+  var DASH_TOUR_LABEL = { complete: '\u25B6 Watch the overview' }; // per-tier button label; default is "Take the guided tour"
   function dashUrl(tier) { return 'https://markaioffice.com/f/' + (DASH_OFFICE[tier] || '__demo__') + '?tour=' + tier; }
   var period = 'annual';          // default to annual so the lower headline price shows first
   var plans = [];
@@ -200,7 +201,7 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
     var hasTour = tours[p.tier] && tours[p.tier].length;
     var demoBtn;
     if (DASH_TOUR[p.tier]) {
-      demoBtn = '<a class="demo-btn" href="' + dashUrl(p.tier) + '" target="_blank" rel="noopener" style="text-decoration:none;display:block;text-align:center">\u25B6 Take the guided tour</a>';
+      demoBtn = '<a class="demo-btn" href="' + dashUrl(p.tier) + '" target="_blank" rel="noopener" style="text-decoration:none;display:block;text-align:center">' + (DASH_TOUR_LABEL[p.tier] || '\u25B6 Take the guided tour') + '</a>';
     } else if (hasTour) {
       demoBtn = '<button type="button" class="demo-btn" data-tier="' + esc(p.tier) + '">\u25B6 Hear Mark on this plan</button>'
         + '<div class="demo-cap" id="cap-' + esc(p.tier) + '"></div>';
