@@ -141,8 +141,8 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
   var SIGNUP_URL = 'https://markaioffice.com/signup';
   var DEMO_URL = 'https://bookings.cloud.microsoft/book/MarkAIOfficeManager@tdgextmail.onmicrosoft.com/';
   var DEMO_AUDIO = 'https://newmark.markaiofficehq.com/demo-audio';   // Mark's narrated per-tier tours
-  var DASH_TOUR = { starter: true, capture: true };   // tiers with a full guided dashboard tour (grows as tours are built)
-  var DASH_OFFICE = { starter: '__demo__', capture: '__demo_capture__' }; // each tour runs on its own tier's demo office
+  var DASH_TOUR = { starter: true, capture: true, growth: true };   // tiers with a full guided dashboard tour (grows as tours are built)
+  var DASH_OFFICE = { starter: '__demo__', capture: '__demo_capture__', growth: '__demo_growth__' }; // each tour runs on its own tier's demo office
   function dashUrl(tier) { return 'https://markaioffice.com/f/' + (DASH_OFFICE[tier] || '__demo__') + '?tour=' + tier; }
   var period = 'annual';          // default to annual so the lower headline price shows first
   var plans = [];
