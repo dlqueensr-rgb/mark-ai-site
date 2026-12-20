@@ -163,7 +163,7 @@ h1{margin:0;font-size:42px;line-height:1.1;font-weight:700;max-width:720px}
   function card(p) {
     var badge = (p.badge || '').trim();
     var ribbon = badge ? '<div class="ribbon">' + esc(badge) + '</div>' : '';
-    var feats = featList(p.features).slice(0, 7);
+    var feats = featList(p.features); /* show every feature the plan lists - no cap, so each card shows its full set (Starter 6 -> Complete 24) and the adds are visible, not chopped off */
     var featsHtml = feats.length ? '<div class="feats">' + feats.map(function (f) { return '<div class="feat-row" data-tier="' + esc(p.tier) + '"><span class="ck">\u2713</span><span>' + esc(f) + '</span></div>'; }).join('') + '</div>' : '';
 
     // Custom tier (no monthly price, e.g. Enterprise) -> no number, "let's talk"
