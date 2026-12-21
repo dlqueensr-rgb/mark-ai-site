@@ -85,7 +85,7 @@
     </div>
 
     <div class="chat">
-      <div class="chat-hd"><span class="dot"></span> Mark Support</div>
+      <div class="chat-hd" style="display:flex;align-items:center;gap:8px;"><span class="dot"></span> Mark Support <button type="button" id="clear" title="Clear this conversation" aria-label="Clear this conversation" style="margin-left:auto;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;padding:3px 11px;border-radius:999px;cursor:pointer;">Clear</button></div>
       <div class="chat-log" id="log">
         <div class="msg m">Hi, I'm Mark. Ask me anything about how Mark works, setup, or billing — I'll answer right away.</div>
       </div>
@@ -140,16 +140,25 @@
   // chat
   var log=document.getElementById('log'),form=document.getElementById('form'),input=document.getElementById('q'),send=document.getElementById('send');
   function add(cls,text){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
-  function ask(text){
-    if(!text.trim())return; add('u',text); input.value=''; send.disabled=true;
+  // SUPPORTVOICE_PUBLIC_V1: when the question came in by microphone, Mark speaks the answer back in Cathy's voice.
+  var player=null;
+  function stopAudio(){ try{ if(player){ player.pause(); player=null; } }catch(e){} }
+  function speak(text){ stopAudio(); fetch(API+'/support-tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:text})})
+    .then(function(r){ return r.ok?r.blob():null; })
+    .then(function(b){ if(!b)return; var url=URL.createObjectURL(b); var a=new Audio(url); player=a; a.play().catch(function(){}); a.onended=function(){ try{URL.revokeObjectURL(url);}catch(e){} if(player===a)player=null; }; })
+    .catch(function(){}); }
+  function ask(text,viaVoice){
+    if(!text.trim())return; stopAudio(); add('u',text); input.value=''; send.disabled=true;
     var thinking=add('m','…');
     fetch(API+'/support-ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:text})})
       .then(function(r){return r.json();})
-      .then(function(j){ thinking.textContent = (j&&j.ok&&j.answer) ? j.answer : (j&&j.error==='rate_limited' ? 'One moment — give it a few seconds and ask again.' : 'Sorry, I had trouble answering that just now. Please try again.'); send.disabled=false; log.scrollTop=log.scrollHeight; })
+      .then(function(j){ var ans=(j&&j.ok&&j.answer) ? j.answer : (j&&j.error==='rate_limited' ? 'One moment — give it a few seconds and ask again.' : 'Sorry, I had trouble answering that just now. Please try again.'); thinking.textContent=ans; send.disabled=false; log.scrollTop=log.scrollHeight; if(viaVoice && j&&j.ok&&j.answer) speak(ans); })
       .catch(function(){ thinking.textContent='Sorry, I could not reach support just now. Please try again.'; send.disabled=false; });
   }
   form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);});
   document.getElementById('sug').addEventListener('click',function(e){if(e.target.tagName==='BUTTON')ask(e.target.textContent);});
+  var clearBtn=document.getElementById('clear');
+  if(clearBtn) clearBtn.addEventListener('click',function(){ stopAudio(); log.innerHTML='<div class="msg m">Hi, I\'m Mark. Ask me anything about how Mark works, setup, or billing — I\'ll answer right away.</div>'; input.value=''; input.focus(); });
 
   // voice input - talk instead of type (Web Speech API; Chrome/Edge). Shown only where the browser supports it.
   var mic=document.getElementById('mic'), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -160,7 +169,7 @@
     rec.onstart=function(){ listening=true; mic.classList.add('listening'); input.placeholder='Listening… tap the mic to stop'; };
     rec.onresult=function(e){ var interim=''; for(var i=e.resultIndex;i<e.results.length;i++){ if(e.results[i].isFinal) finalText+=e.results[i][0].transcript; else interim+=e.results[i][0].transcript; } input.value=(finalText+interim).trim(); };
     rec.onerror=function(){};
-    rec.onend=function(){ listening=false; mic.classList.remove('listening'); input.placeholder='Ask Mark a question…'; var v=input.value.trim(); if(v) ask(v); };
+    rec.onend=function(){ listening=false; mic.classList.remove('listening'); input.placeholder='Ask Mark a question…'; var v=input.value.trim(); if(v) ask(v,true); };   /* SUPPORTVOICE_PUBLIC_V1: asked by voice -> Mark speaks the answer back */
   }
 </script>
 
