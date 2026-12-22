@@ -114,6 +114,20 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
 .capnote{font-size:13px;line-height:1.4}
 .capnote.err{color:#B4442E}
 
+/* EVERYPLAN_V1: "this is not an answering service" proof panel - every plan, all inside ServiceTitan */
+.allplans{padding:30px 48px 6px;display:flex;flex-direction:column;gap:18px}
+.allplans .eyebrow{color:var(--goldInk);letter-spacing:2px}
+.allplans h2{margin:8px 0 0;font-size:27px;font-weight:700;line-height:1.18;max-width:720px}
+.allplans h2 em{font-style:italic;color:var(--goldInk)}
+.aplede{margin:0;font-size:15.5px;line-height:1.55;color:var(--muted);max-width:690px}
+.aplede b{color:var(--ink)}
+.apgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.apc{border:1px solid var(--line);border-radius:12px;padding:15px 16px;display:flex;gap:12px;align-items:flex-start;background:#fff}
+.apc .apck{flex:none;width:22px;height:22px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;margin-top:1px}
+.apc .nm{font-size:15px;font-weight:700}
+.apc .nm b{color:var(--goldInk)}
+.apc .ds{font-size:13px;line-height:1.45;color:var(--muted);margin-top:2px}
+
 @media (max-width:760px){
  .pad{padding-left:16px;padding-right:16px}
  .hero{grid-template-columns:1fr;padding:24px 16px 32px;gap:26px}
@@ -127,6 +141,9 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
  .fine{padding-left:16px;padding-right:16px}
  header.top{padding-left:16px;padding-right:16px}
  .fit{padding:18px 16px 2px}
+ .allplans{padding:26px 16px 4px}
+ .allplans h2{font-size:22px}
+ .apgrid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -195,6 +212,23 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
       <span class="chip">Lawn Care</span>
       <span class="chip all">+ All industries</span>
     </div>
+  </div>
+</section>
+
+<!-- EVERYPLAN_V1 (David, Dec 2026): make it unmistakable that Mark is NOT an AI answering service. Every
+     plan answers AND books AND dispatches the job directly in ServiceTitan, plus the baseline below. Competitor
+     line stays accurate (they meter/modularize - not "they only take a message", since Avoca/Broccoli do book). -->
+<section class="allplans pad" aria-label="Standard on every Mark plan">
+  <div class="eyebrow">STANDARD ON EVERY PLAN — NOT AN ANSWERING SERVICE</div>
+  <h2 class="serif">Everything here is built into <em>every</em> Mark plan — and all of it happens right inside your ServiceTitan.</h2>
+  <p class="aplede">Rosie, Avoca, Broccoli and the rest make you piece it together — pay for inbound, pay extra for outbound, and still work out of their app, not yours. <b>Every Mark plan does all of this</b>, and every bit of it lands straight in your ServiceTitan — booked, dispatched, done.</p>
+  <div class="apgrid">
+    <div class="apc"><span class="apck">✓</span><div><div class="nm">Answers every call, 24/7</div><div class="ds">Day, night, weekend, three at once — never a voicemail, never a missed job.</div></div></div>
+    <div class="apc"><span class="apck">✓</span><div><div class="nm">Books <b>and dispatches</b> in ServiceTitan</div><div class="ds">The job lands on the right tech's schedule in your own system — nothing re-keyed later.</div></div></div>
+    <div class="apc"><span class="apck">✓</span><div><div class="nm">Greets returning callers by name</div><div class="ds">Pulls their record, confirms the address, and already knows their history.</div></div></div>
+    <div class="apc"><span class="apck">✓</span><div><div class="nm">Service-area check, reschedules &amp; cancellations</div><div class="ds">Confirms you cover the ZIP, moves or cancels the job, and frees the slot.</div></div></div>
+    <div class="apc"><span class="apck">✓</span><div><div class="nm">Five languages, every call recorded &amp; transcribed</div><div class="ds">English, Spanish, French, German, Portuguese — every call saved and searchable.</div></div></div>
+    <div class="apc"><span class="apck">✓</span><div><div class="nm">Pick your voice &amp; personality</div><div class="ds">Mark sounds the way you want your office to sound.</div></div></div>
   </div>
 </section>
 
