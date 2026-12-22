@@ -97,10 +97,9 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
 .fit .line{font-size:13.5px;color:var(--muted);line-height:1.5}
 .fit .eyebrow{color:var(--goldInk);letter-spacing:2px}
 .fitrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.stlock{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px 8px 13px;white-space:nowrap}
-.stlock .lab{color:var(--muted);font-weight:600;font-size:13px}
-.stlock .st{font-weight:700;color:var(--ink);letter-spacing:-.3px;font-size:15px}  /* swap text for the official ServiceTitan logo asset when available */
-.stlock svg{flex:none}
+.stlock{display:inline-flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 22px}
+.stlock .lab{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
+.stlogo{height:52px;width:auto;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--sand);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink)}
 .chip.all{background:var(--gold);color:#fff;border-color:var(--gold)}
@@ -173,8 +172,8 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
 <section class="fit pad" aria-label="Works with ServiceTitan, built for the trades">
   <div class="fitrow">
     <span class="stlock">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 7V4M15 7V4M7 7h10a1 1 0 0 1 1 1v3a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8a1 1 0 0 1 1-1Z" stroke="#1E7A41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="lab">Works with</span><span class="st">ServiceTitan</span>
+      <span class="lab">Works with</span>
+      <img src="/assets/servicetitan.png" alt="ServiceTitan" class="stlogo" width="54" height="52">
     </span>
     <span class="line">Mark books every job straight into your ServiceTitan — nothing new to learn, nothing to re-key.</span>
   </div>
