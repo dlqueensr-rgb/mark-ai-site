@@ -28,6 +28,7 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
 .brand .bars{color:var(--gold);letter-spacing:-2px;margin-right:6px}
 .navlink{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}
 .navlink:hover{color:var(--ink)}
+.navbtn{background:none;border:0;cursor:pointer;font:inherit}
 
 /* hero: pain hook + the live-call card side by side */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:30px 48px 44px}
@@ -134,7 +135,7 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
 
 <header class="top pad">
   <div class="brand"><span class="bars">|||</span>MARK AI</div>
-  <a class="navlink" href="/pricing.html">See plans →</a>
+  <button type="button" class="navlink navbtn" id="seeplanstop">See plans →</button>
 </header>
 
 <section class="hero">
@@ -295,7 +296,16 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
   var pricego = document.getElementById('pricego');
   var capnote = document.getElementById('capnote');
   function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || '').trim()); }
-  if (seeprice) seeprice.addEventListener('click', function(){ seeprice.hidden = true; pricecap.hidden = false; var pn = document.getElementById('pname'); if (pn) pn.focus(); });
+  function revealCapture(focus){ if (seeprice) seeprice.hidden = true; if (pricecap) pricecap.hidden = false; if (focus){ var pn = document.getElementById('pname'); if (pn) pn.focus(); } }
+  if (seeprice) seeprice.addEventListener('click', function(){ revealCapture(true); });
+  // top "See plans" also goes through the name + email gate: scroll to it and open it
+  var seeplanstop = document.getElementById('seeplanstop');
+  if (seeplanstop) seeplanstop.addEventListener('click', function(){
+    var close = document.querySelector('.close');
+    if (close) close.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    revealCapture(false);
+    setTimeout(function(){ var pn = document.getElementById('pname'); if (pn) pn.focus({ preventScroll: true }); }, 450);
+  });
   if (pricego) pricego.addEventListener('click', function(){
     var name = (document.getElementById('pname').value || '').trim();
     var email = (document.getElementById('pemail').value || '').trim();
