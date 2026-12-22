@@ -15,6 +15,7 @@
 <style>
 :root{--ink:#141A2B;--muted:#4A5366;--line:#DCE1E8;--gold:#B07A2E;--goldInk:#8A5A17;--cream:#FDF8EF;--sand:#F8EFDF;--green:#1E7A41}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:#E9EDF3;color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
 .serif{font-family:'Source Serif 4',Georgia,serif}
 .sheet{max-width:960px;margin:0 auto;background:#fff;min-height:100vh}
@@ -103,6 +104,15 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--sand);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink)}
 .chip.all{background:var(--gold);color:#fff;border-color:var(--gold)}
+
+/* bottom pricing gate: name + email, then pricing */
+.pricelead{font-size:15px;color:var(--muted);margin:0;max-width:520px}
+.pricelead b{color:var(--ink)}
+.pricecap{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px;margin-top:2px}
+.pricecap input{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.pricecap input:focus{outline:none;border-color:var(--gold)}
+.capnote{font-size:13px;line-height:1.4}
+.capnote.err{color:#B4442E}
 
 @media (max-width:760px){
  .pad{padding-left:16px;padding-right:16px}
@@ -218,8 +228,14 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
 <section class="close">
   <div class="eyebrow" style="letter-spacing:2px;color:var(--goldInk)">READY WHEN YOU ARE</div>
   <h2 class="serif">That was Mark introducing himself. Imagine him on every call you've been missing.</h2>
-  <p>Pick the plan that fits your office and Mark goes to work — most offices are live within days.</p>
-  <a class="btn" href="/pricing.html">See Pricing →</a>
+  <p class="pricelead">Plans start at <b>just $249/month</b> — pick the one that fits your office and Mark goes to work. Most offices are live within days.</p>
+  <button class="btn" id="seeprice">See pricing →</button>
+  <div class="pricecap" id="pricecap" hidden>
+    <input type="text" id="pname" autocomplete="given-name" placeholder="First name">
+    <input type="email" id="pemail" autocomplete="email" inputmode="email" placeholder="Work email">
+    <button class="btn" id="pricego">Show me the plans →</button>
+    <div class="capnote" id="capnote" role="status" aria-live="polite"></div>
+  </div>
 </section>
 
 <p class="fine">Mark AI — Mark The AI Office Manager, LLC. The demo places one automated call to the number you enter, with your consent, so you can hear Mark for yourself. We don't sell your number, and we won't call it again unless you ask.</p>
@@ -272,6 +288,25 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
       btn.disabled = false; lbl.textContent = 'Call me now';
       show('err', null, "Couldn't reach Mark just now — check your connection and try again.");
     });
+  });
+
+  // bottom pricing gate: capture name + email, then send them to pricing (never block on the capture)
+  var seeprice = document.getElementById('seeprice');
+  var pricecap = document.getElementById('pricecap');
+  var pricego = document.getElementById('pricego');
+  var capnote = document.getElementById('capnote');
+  function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || '').trim()); }
+  if (seeprice) seeprice.addEventListener('click', function(){ seeprice.hidden = true; pricecap.hidden = false; var pn = document.getElementById('pname'); if (pn) pn.focus(); });
+  if (pricego) pricego.addEventListener('click', function(){
+    var name = (document.getElementById('pname').value || '').trim();
+    var email = (document.getElementById('pemail').value || '').trim();
+    if (!validEmail(email)){ capnote.className = 'capnote err'; capnote.textContent = 'Please enter a valid email so we can send you the details.'; return; }
+    pricego.disabled = true; capnote.className = 'capnote'; capnote.textContent = 'One moment…';
+    var done = false;
+    var go = function(){ if (done) return; done = true; window.location.href = '/pricing.html'; };
+    setTimeout(go, 1500);   // land them on pricing even if the capture is slow or down
+    fetch(NEWMARK + '/demo-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, email: email, source: 'demo_pricing' }) })
+      .then(go).catch(go);
   });
 })();
 </script>
