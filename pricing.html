@@ -209,7 +209,7 @@ h1{margin:0;font-size:clamp(34px,5vw,54px);line-height:1.05;font-weight:700;max-
         + (p.overage_per_min != null ? ', then ' + centsPerMin(p.overage_per_min) : '') + '.</div>'
       : '';
     var onbTxt = selfServe
-      ? '<div class="onb"><b>No onboarding fee.</b> Subscribe today and set Mark up yourself \u2014 a guided self-setup, no waiting on us.</div>'
+      ? '<div class="onb"><b>No onboarding fee.</b> Sign up now, have calls answered today.</div>'
       : '<div class="onb">One-time onboarding <b>' + money(p.onboarding_fee) + '</b> \u2014 full hands-on setup, ServiceTitan integration and training, done with you.</div>';
     var cta = selfServe
       ? '<a class="btn go" href="' + SIGNUP_URL + '">Start ' + esc(p.display_name || '') + '</a>'
