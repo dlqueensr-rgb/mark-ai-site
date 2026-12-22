@@ -4,164 +4,210 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Mark Calls You</title>
-<!-- DEMO_LIVE_V1 (David, Dec 2026): the self-serve live demo. A prospect enters their number and Mark actually
-     calls them and runs a real call in his own voice. Value first, no price on this page - the close points to Plans.
-     The call POSTs to New Mark /demo-call (consent-gated, rate-limited, fail-closed behind DEMO_CALL_LIVE).
-     Not linked from site nav until January; reachable by direct URL for now. Matches pricing.html's look. -->
+<title>Mark AI — The AI Office Manager</title>
+<!-- DEMO_LIVE_V2 (David, Dec 2026): bold rebuild of the self-serve live demo. Deep-navy, cyan tech accents,
+     gold CTAs, Space Grotesk headlines. Positions Mark as the AI OFFICE MANAGER (books + dispatches in
+     ServiceTitan), not an answering service. The live call form (consent-gated, POSTs New Mark /demo-call,
+     fail-closed behind DEMO_CALL_LIVE) and the pricing gate (/demo-lead) are preserved exactly. Category-of-one
+     positioning - competitors are not named on this page. Not linked from nav until January. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#141A2B;--muted:#4A5366;--line:#DCE1E8;--gold:#B07A2E;--goldInk:#8A5A17;--cream:#FDF8EF;--sand:#F8EFDF;--green:#1E7A41}
+:root{
+  --navy:#071425;--navy2:#0B1C32;--steel:#102A46;--panel:#0E2138;--line:#1E3A5A;
+  --cyan:#22D3EE;--cyanDim:#8AE4F2;--gold:#E9B84E;--goldDeep:#C9972F;
+  --ice:#F6FAFF;--mut:#9FB2C8;--mut2:#7B90A8;--green:#2ED37B;
+}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#E9EDF3;color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
-.serif{font-family:'Source Serif 4',Georgia,serif}
-.sheet{max-width:960px;margin:0 auto;background:#fff;min-height:100vh}
-.pad{padding-left:48px;padding-right:48px}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--muted)}
+html,body{margin:0}
+body{background:var(--navy);color:var(--ice);font-family:Inter,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.grk{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.5px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:40px;padding-right:40px}
 a{color:inherit}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--cyan)}
 
-header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{font-weight:700;font-size:15px;letter-spacing:.3px}
-.brand .bars{color:var(--gold);letter-spacing:-2px;margin-right:6px}
-.navlink{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}
-.navlink:hover{color:var(--ink)}
-.navbtn{background:none;border:0;cursor:pointer;font:inherit}
+/* ambient glow top of page */
+.page{position:relative;overflow:hidden}
+.page::before{content:"";position:absolute;top:-340px;left:50%;transform:translateX(-50%);width:1200px;height:700px;
+  background:radial-gradient(60% 60% at 50% 40%,rgba(34,211,238,.16),rgba(34,211,238,0) 70%);pointer-events:none;z-index:0}
+.page>*{position:relative;z-index:1}
 
-/* hero: pain hook + the live-call card side by side */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:30px 48px 44px}
-.hero .eyebrow{color:var(--goldInk);letter-spacing:2px}
-.hero h1{margin:12px 0 0;font-size:44px;line-height:1.08;font-weight:700}
-.hero h1 em{font-style:italic;color:var(--goldInk)}
-.hero .lede{margin:16px 0 22px;font-size:17px;line-height:1.55;color:var(--muted)}
-.hpts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
-.hpts li{display:flex;gap:10px;font-size:15px;line-height:1.5}
-.hpts .ck{color:var(--goldInk);font-weight:700;flex:none}
-.hpts b{font-weight:700}
+/* header */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:28px;padding-bottom:10px}
+.brand{font-weight:700;font-size:17px;letter-spacing:.3px;display:flex;align-items:center;gap:9px}
+.brand .bars{color:var(--gold);letter-spacing:-2px;font-size:19px}
+.navlink{font-size:14px;font-weight:600;color:var(--mut);text-decoration:none;background:none;border:0;cursor:pointer;font-family:inherit;padding:9px 16px;border:1px solid var(--line);border-radius:999px;transition:.15s}
+.navlink:hover{color:var(--ice);border-color:var(--cyan)}
 
-/* the call card */
-.callcard{background:var(--ink);color:#fff;border-radius:18px;padding:26px 26px 24px;box-shadow:0 24px 56px -22px rgba(20,26,43,.5)}
-.callcard .kick{font-size:12px;font-weight:700;letter-spacing:1.6px;color:#E3B56A;text-transform:uppercase}
-.callcard h2{margin:8px 0 4px;font-size:23px;font-weight:700;line-height:1.2}
-.callcard p.sub{margin:0 0 18px;font-size:14px;line-height:1.5;color:#C3CAD8}
+/* hero */
+.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center;padding:34px 0 52px}
+.hero h1{margin:14px 0 0;font-size:clamp(34px,5vw,58px);line-height:1.04;font-weight:700}
+.hero h1 .sub{display:block;color:var(--gold);font-size:clamp(20px,2.6vw,30px);margin-top:14px;font-weight:600}
+.hero .lede{margin:20px 0 24px;font-size:17.5px;line-height:1.55;color:var(--mut);max-width:560px}
+.hero .lede b{color:var(--ice);font-weight:600}
+.hpts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px}
+.hpts li{display:flex;gap:11px;font-size:14.5px;line-height:1.5;color:#C5D3E4}
+.hpts .ck{color:var(--cyan);font-weight:700;flex:none}
+.hpts b{color:var(--ice);font-weight:700}
+
+/* call card */
+.callcard{background:linear-gradient(180deg,#0E2340,#0A1A30);border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px;
+  box-shadow:0 30px 70px -28px rgba(0,0,0,.7),0 0 0 1px rgba(34,211,238,.08),0 0 60px -20px rgba(34,211,238,.25)}
+.freepill{display:inline-flex;align-items:center;gap:7px;background:rgba(46,211,123,.14);color:#7EF3B6;font-size:11px;font-weight:700;letter-spacing:1.4px;padding:5px 12px;border-radius:999px;margin-bottom:13px;border:1px solid rgba(46,211,123,.3)}
+.freepill::before{content:"";width:7px;height:7px;border-radius:50%;background:#2ED37B;box-shadow:0 0 0 3px rgba(46,211,123,.25)}
+.callcard .kick{font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--cyan);text-transform:uppercase}
+.callcard h2{margin:9px 0 4px;font-size:25px;font-weight:700;line-height:1.18;font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.5px}
+.callcard p.sub{margin:0 0 18px;font-size:14px;line-height:1.5;color:var(--mut)}
 .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.fld label{font-size:12.5px;font-weight:600;color:#AEB7C8;letter-spacing:.2px}
-.fld input[type=text],.fld input[type=tel]{font:inherit;font-size:16px;padding:13px 14px;border-radius:10px;border:1px solid #33405C;background:#1D2740;color:#fff}
-.fld input::placeholder{color:#7C88A0}
-.fld input:focus{outline:none;border-color:#E3B56A}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:#AEB7C8;margin:2px 0 16px}
-.consent input{margin-top:3px;flex:none;width:16px;height:16px;accent-color:#E3B56A}
-.callbtn{width:100%;background:var(--gold);color:#fff;border:0;font:inherit;font-weight:700;font-size:17px;padding:16px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .15s}
-.callbtn:hover{background:#94651F}
-.callbtn:disabled{opacity:.6;cursor:default}
-.status{font-size:14px;line-height:1.5;margin-top:14px;min-height:0;max-height:0;overflow:hidden;transition:max-height .25s,margin .25s}
-.status.on{max-height:200px;margin-top:16px}
-.status.ok{color:#8FE3B0}.status.err{color:#F2B8A8}
-.status .big{font-size:16px;font-weight:700;display:block;margin-bottom:3px}
+.fld label{font-size:12.5px;font-weight:600;color:var(--mut);letter-spacing:.2px}
+.fld input{font:inherit;font-size:16px;padding:13px 14px;border-radius:11px;border:1px solid #284867;background:#0A1728;color:#fff}
+.fld input::placeholder{color:#637B96}
+.fld input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.2)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--mut);margin:2px 0 16px}
+.consent input{margin-top:3px;flex:none;width:16px;height:16px;accent-color:var(--cyan)}
+.callbtn{width:100%;background:linear-gradient(180deg,#F0C560,var(--gold));color:#2A1D00;border:0;font:inherit;font-weight:700;font-size:17px;padding:16px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:.15s;box-shadow:0 10px 24px -10px rgba(233,184,78,.6)}
+.callbtn:hover{filter:brightness(1.05)}
+.callbtn:disabled{opacity:.65;cursor:default}
+.status{font-size:14px;line-height:1.5;margin-top:0;max-height:0;overflow:hidden;transition:max-height .25s,margin .25s;color:#C5D3E4}
+.status.on{max-height:220px;margin-top:16px}
+.status.ok{color:#8FF0BE}.status.err{color:#F7B9A6}
+.status .big{font-size:16px;font-weight:700;display:block;margin-bottom:3px;color:#fff}
 
-/* dark value strip: why you've never heard anything like this */
-.value{margin:8px 48px 0;background:linear-gradient(180deg,#16233F,#0F1A33);color:#fff;border-radius:16px;padding:30px 32px;display:flex;flex-direction:column;gap:20px}
-.value .eyebrow{color:#E3B56A}
-.value h2{margin:0;font-size:26px;font-weight:700;line-height:1.2;max-width:680px}
-.value h2 em{font-style:italic;color:#E3B56A}
-.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px}
-.ditem{display:flex;flex-direction:column;gap:4px}
-.ditem .t{font-size:15.5px;font-weight:700;color:#fff}
-.ditem .s{font-size:13.5px;line-height:1.5;color:#C3CAD8}
+/* section scaffolding */
+.section{padding:30px 0}
+.sechead{max-width:720px}
+.sechead h2{margin:10px 0 0;font-size:clamp(26px,3.4vw,38px);line-height:1.12;font-weight:700}
+.sechead p.lede{margin:14px 0 0;font-size:16.5px;color:var(--mut)}
+.cyn{color:var(--cyan)}.gld{color:var(--gold)}
 
-/* whole office reveal */
-.office{padding:44px 48px 10px}
-.office .eyebrow{color:var(--goldInk);letter-spacing:2px}
-.office h2{margin:8px 0 6px;font-size:30px;font-weight:700;line-height:1.15}
-.office .lede{margin:0 0 22px;font-size:16px;color:var(--muted);max-width:640px}
-.ogrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.ocard{border:1px solid var(--line);border-radius:12px;padding:16px 16px;display:flex;gap:12px;align-items:flex-start;background:#fff}
+/* every-plan feature panel */
+.plans{background:linear-gradient(180deg,#0C2138,#0A1A2E);border:1px solid var(--line);border-radius:22px;padding:34px 34px 10px;margin-top:8px}
+.plans .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.stchip{display:inline-flex;align-items:center;gap:9px;background:var(--ice);border-radius:12px;padding:8px 14px}
+.stchip img{height:26px;width:auto;display:block}
+.stchip .t{color:#0A1A2E;font-weight:700;font-size:13px}
+.plans h3{margin:12px 0 2px;font-size:clamp(22px,2.8vw,30px);font-weight:700;line-height:1.15;max-width:760px}
+.plans .psub{margin:0 0 22px;font-size:15.5px;color:var(--mut);max-width:680px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fcard{display:flex;gap:12px;align-items:flex-start;background:#0A1A2E;border:1px solid var(--line);border-radius:13px;padding:15px 15px}
+.fcard .fck{flex:none;width:23px;height:23px;border-radius:999px;background:var(--green);color:#042417;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1;margin-top:1px;box-shadow:0 0 0 4px rgba(46,211,123,.12)}
+.fcard .nm{font-size:14.5px;font-weight:700;color:var(--ice)}
+.fcard .nm b{color:var(--cyan)}
+.fcard .ds{font-size:12.5px;line-height:1.45;color:var(--mut);margin-top:2px}
+.everyplan{margin:22px -34px 0;padding:16px 34px;background:linear-gradient(90deg,rgba(233,184,78,.14),rgba(233,184,78,.05));border-top:1px solid rgba(233,184,78,.3);border-radius:0 0 22px 22px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}
+.everyplan b{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:1px;color:var(--gold);font-size:16px;font-weight:700;text-transform:uppercase}
+
+/* workflow animation */
+.flow{margin-top:10px}
+.flowstrip{margin-top:26px;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.flowstrip-line{position:absolute;top:27px;left:9%;right:9%;height:3px;background:var(--line);border-radius:3px;overflow:hidden;z-index:0}
+.flowstrip-line::after{content:"";position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--cyan),#38E1BC);border-radius:3px;animation:fill 8s linear infinite}
+.step{position:relative;z-index:1;text-align:center;padding:0 4px}
+.step .dot{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:#0C1E36;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:24px;transition:.3s;animation:lightup 8s linear infinite}
+.step .num{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--cyan);text-transform:uppercase}
+.step .nm{font-size:16px;font-weight:700;margin:4px 0 4px;font-family:'Space Grotesk',Inter,sans-serif}
+.step .ds{font-size:13px;color:var(--mut);line-height:1.45}
+.step:nth-child(2) .dot{animation-delay:0s}
+.step:nth-child(3) .dot{animation-delay:2s}
+.step:nth-child(4) .dot{animation-delay:4s}
+.step:nth-child(5) .dot{animation-delay:6s}
+@keyframes fill{0%{width:0}12%{width:0}92%{width:82%}100%{width:82%}}
+@keyframes lightup{0%,100%{border-color:var(--line);box-shadow:none}
+  10%,85%{border-color:var(--cyan);box-shadow:0 0 0 5px rgba(34,211,238,.14),0 0 22px -4px rgba(34,211,238,.5)}}
+.flowfoot{margin-top:24px;text-align:center;font-size:15px;color:var(--cyanDim)}
+.flowfoot b{color:var(--ice);font-weight:600}
+
+/* ServiceTitan connect band */
+.stband{margin-top:10px;background:radial-gradient(120% 140% at 50% 0%,#0E2744,#081527);border:1px solid var(--line);border-radius:22px;padding:40px 34px;text-align:center}
+.stband h2{margin:12px auto 0;font-size:clamp(24px,3.2vw,34px);font-weight:700;line-height:1.14;max-width:640px}
+.stband p{margin:16px auto 0;font-size:16px;color:var(--mut);max-width:620px}
+.connect{display:flex;align-items:center;justify-content:center;gap:0;margin:28px 0 4px;flex-wrap:wrap}
+.node{display:inline-flex;align-items:center;gap:10px;background:#0A1A2E;border:1px solid var(--line);border-radius:14px;padding:14px 20px;font-weight:700}
+.node.mark{color:var(--gold)}.node .bars{color:var(--gold);letter-spacing:-2px}
+.node.st{background:var(--ice);color:#0A1A2E}
+.node.st img{height:30px;width:auto;display:block}
+.wire{width:92px;height:3px;position:relative;background:var(--line);border-radius:3px;overflow:hidden}
+.wire::after{content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:zip 1.8s linear infinite}
+@keyframes zip{to{left:110%}}
+
+/* why different */
+.why{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
+.witem{display:flex;flex-direction:column;gap:5px}
+.witem .t{font-size:16px;font-weight:700;color:#fff;font-family:'Space Grotesk',Inter,sans-serif}
+.witem .t .b{color:var(--cyan);font-size:18px;margin-right:7px}
+.witem .s{font-size:14px;line-height:1.55;color:var(--mut)}
+
+/* office grid */
+.ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.ocard{border:1px solid var(--line);border-radius:13px;padding:17px;background:#0B1C32;display:flex;gap:12px;align-items:flex-start}
 .ocard .ic{font-size:20px;flex:none;line-height:1}
-.ocard .nm{font-size:15px;font-weight:700}
-.ocard .ds{font-size:13px;line-height:1.45;color:var(--muted);margin-top:2px}
+.ocard .nm{font-size:14.5px;font-weight:700}
+.ocard .ds{font-size:12.5px;line-height:1.45;color:var(--mut);margin-top:2px}
 
-/* close */
-.close{margin:40px 48px 0;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:30px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
-.close h2{margin:0;font-size:26px;font-weight:700;line-height:1.2;max-width:560px}
-.close p{margin:0;font-size:15px;color:var(--muted);max-width:520px}
-.btn{background:var(--gold);color:#fff;border:0;font:inherit;font-weight:700;font-size:16px;padding:15px 28px;border-radius:11px;cursor:pointer;text-decoration:none;display:inline-block}
-.btn:hover{background:#94651F}
-.fine{font-size:11.5px;line-height:1.6;color:#6A7384;padding:26px 48px 40px;text-align:center}
+/* trades */
+.trades{margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.chip{border:1px solid var(--line);background:#0B1C32;border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600;color:#C5D3E4}
+.chip.all{background:var(--cyan);color:#042029;border-color:var(--cyan)}
 
-/* try-free pill (on the call card) */
-.freepill{display:inline-block;background:#2A6B3E;color:#fff;font-size:11px;font-weight:700;letter-spacing:1.3px;padding:4px 11px;border-radius:999px;margin-bottom:12px}
+/* close / pricing gate */
+.close{margin-top:14px;background:linear-gradient(180deg,#0E2744,#0A1A2E);border:1px solid var(--line);border-radius:22px;padding:44px 34px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.close h2{margin:0;font-size:clamp(26px,3.4vw,36px);font-weight:700;line-height:1.14;max-width:640px}
+.pricelead{margin:0;font-size:17px;color:var(--mut);max-width:560px}
+.pricelead b{color:var(--gold)}
+.btn{background:linear-gradient(180deg,#F0C560,var(--gold));color:#2A1D00;border:0;font:inherit;font-weight:700;font-size:17px;padding:16px 30px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 12px 28px -12px rgba(233,184,78,.6)}
+.btn:hover{filter:brightness(1.05)}
+.pricecap{display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px}
+.pricecap input{font:inherit;font-size:16px;padding:13px 14px;border-radius:11px;border:1px solid #284867;background:#0A1728;color:#fff}
+.pricecap input::placeholder{color:#637B96}
+.pricecap input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.2)}
+.capnote{font-size:13px;line-height:1.4;color:var(--mut)}
+.capnote.err{color:#F7B9A6}
 
-/* fit strip: works with ServiceTitan + the trades Mark is built for */
-.fit{padding:24px 48px 2px;display:flex;flex-direction:column;gap:16px}
-.fit .line{font-size:13.5px;color:var(--muted);line-height:1.5}
-.fit .eyebrow{color:var(--goldInk);letter-spacing:2px}
-.fitrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.stlock{display:inline-flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 22px}
-.stlock .lab{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
-.stlogo{height:52px;width:auto;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--sand);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink)}
-.chip.all{background:var(--gold);color:#fff;border-color:var(--gold)}
+.fine{font-size:11.5px;line-height:1.6;color:var(--mut2);padding:30px 0 44px;text-align:center;max-width:760px;margin:0 auto}
 
-/* bottom pricing gate: name + email, then pricing */
-.pricelead{font-size:15px;color:var(--muted);margin:0;max-width:520px}
-.pricelead b{color:var(--ink)}
-.pricecap{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px;margin-top:2px}
-.pricecap input{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.pricecap input:focus{outline:none;border-color:var(--gold)}
-.capnote{font-size:13px;line-height:1.4}
-.capnote.err{color:#B4442E}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}
+  .step .dot{border-color:var(--cyan)}.flowstrip-line::after{width:82%}}
 
-/* EVERYPLAN_V1: "this is not an answering service" proof panel - every plan, all inside ServiceTitan */
-.allplans{padding:30px 48px 6px;display:flex;flex-direction:column;gap:18px}
-.allplans .eyebrow{color:var(--goldInk);letter-spacing:2px}
-.allplans h2{margin:8px 0 0;font-size:27px;font-weight:700;line-height:1.18;max-width:720px}
-.allplans h2 em{font-style:italic;color:var(--goldInk)}
-.aplede{margin:0;font-size:15.5px;line-height:1.55;color:var(--muted);max-width:690px}
-.aplede b{color:var(--ink)}
-.apgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.apc{border:1px solid var(--line);border-radius:12px;padding:15px 16px;display:flex;gap:12px;align-items:flex-start;background:#fff}
-.apc .apck{flex:none;width:22px;height:22px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;margin-top:1px}
-.apc .nm{font-size:15px;font-weight:700}
-.apc .nm b{color:var(--goldInk)}
-.apc .ds{font-size:13px;line-height:1.45;color:var(--muted);margin-top:2px}
-
-@media (max-width:760px){
- .pad{padding-left:16px;padding-right:16px}
- .hero{grid-template-columns:1fr;padding:24px 16px 32px;gap:26px}
- .hero h1{font-size:32px}
- .value{margin-left:16px;margin-right:16px;padding:24px 20px}
- .dgrid{grid-template-columns:1fr}
- .office{padding:34px 16px 6px}
- .office h2{font-size:24px}
- .ogrid{grid-template-columns:1fr}
- .close{margin-left:16px;margin-right:16px}
- .fine{padding-left:16px;padding-right:16px}
- header.top{padding-left:16px;padding-right:16px}
- .fit{padding:18px 16px 2px}
- .allplans{padding:26px 16px 4px}
- .allplans h2{font-size:22px}
- .apgrid{grid-template-columns:1fr}
+@media (max-width:860px){
+  .wrap{padding-left:18px;padding-right:18px}
+  .hero{grid-template-columns:1fr;gap:28px;padding:22px 0 36px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .ogrid{grid-template-columns:1fr 1fr}
+  .flowstrip{grid-template-columns:1fr 1fr;gap:26px 16px}
+  .flowstrip-line{display:none}
+  .why{grid-template-columns:1fr}
+  .plans,.stband,.close{padding-left:20px;padding-right:20px}
+  .everyplan{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+}
+@media (max-width:520px){
+  .fgrid{grid-template-columns:1fr}
+  .ogrid{grid-template-columns:1fr}
+  .flowstrip{grid-template-columns:1fr}
+  .connect{gap:6px}.wire{width:40px}
 }
 </style>
 </head>
 <body>
-<main class="sheet">
+<main class="page">
+<div class="wrap">
 
-<header class="top pad">
+<header class="top">
   <div class="brand"><span class="bars">|||</span>MARK AI</div>
-  <button type="button" class="navlink navbtn" id="seeplanstop">See plans →</button>
+  <button type="button" class="navlink" id="seeplanstop">Explore plans →</button>
 </header>
 
+<!-- HERO: category-of-one positioning + the live call card -->
 <section class="hero">
   <div>
-    <div class="eyebrow">A LIVE CALL — RIGHT NOW</div>
-    <h1 class="serif">Don't take our word for it. <em>Let Mark call you.</em></h1>
-    <p class="lede">Every call your office misses is a booked job the next company on the list just won. Mark answers every one — day, night, weekend, three at once — and books it. The fastest way to understand what that's worth is to hear him yourself. Put in your number and he'll ring you in seconds.</p>
+    <div class="eyebrow">The AI office manager — built for the trades</div>
+    <h1 class="grk">Stop buying AI that just answers your phone.
+      <span class="sub">Meet the AI that actually does the job.</span></h1>
+    <p class="lede">Mark answers every call 24/7, recognizes your customers, books their jobs and <b>dispatches your technicians — directly inside your ServiceTitan.</b> Don't take our word for it. Put in your number and hear him for yourself.</p>
     <ul class="hpts">
-      <li><span class="ck">→</span><span>Answer like a customer with something broken. A leaky faucet, a busted gate, a remodel — whatever.</span></li>
+      <li><span class="ck">→</span><span>Answer like a customer with something broken — a leaky faucet, a busted gate, a remodel.</span></li>
       <li><span class="ck">→</span><span><b>Try to stump him.</b> Ask for a price. Change your mind. Interrupt. Ask if he's a real person.</span></li>
     </ul>
   </div>
@@ -172,7 +218,7 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
     <h2>Hear Mark in 10 seconds</h2>
     <p class="sub">One call, on us — totally free. No signup, no card.</p>
     <div class="fld">
-      <label for="dname">First name <span style="color:#7C88A0;font-weight:400">(optional)</span></label>
+      <label for="dname">First name <span style="color:#637B96;font-weight:400">(optional)</span></label>
       <input type="text" id="dname" autocomplete="given-name" placeholder="Alex">
     </div>
     <div class="fld">
@@ -185,95 +231,121 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
   </div>
 </section>
 
-<!-- FIT_V1 (David, Dec 2026): works with ServiceTitan + the trades Mark is built for. The ServiceTitan
-     wordmark is text for now - drop the official logo (assets/servicetitan.svg) in place of the .st span. -->
-<section class="fit pad" aria-label="Works with ServiceTitan, built for the trades">
-  <div class="fitrow">
-    <span class="stlock">
-      <span class="lab">Works with</span>
-      <img src="/assets/servicetitan.png" alt="ServiceTitan" class="stlogo" width="54" height="52">
-    </span>
-    <span class="line">Mark books every job straight into your ServiceTitan — nothing new to learn, nothing to re-key.</span>
+<!-- EVERY PLAN / ServiceTitan feature panel -->
+<section class="section">
+  <div class="plans">
+    <div class="top">
+      <span class="stchip"><img src="/assets/servicetitan.png" alt="ServiceTitan"><span class="t">ServiceTitan</span></span>
+      <span class="eyebrow">Standard on every plan — not an answering service</span>
+    </div>
+    <h3 class="grk">Every one of these is built into <span class="gld">every</span> Mark plan — and all of it happens right inside your ServiceTitan.</h3>
+    <p class="psub">Other AI tools make you piece it together — pay for inbound, pay extra for outbound, and work out of their app, not yours. Mark does all of this on every plan, written straight into the system you already run on.</p>
+    <div class="fgrid">
+      <div class="fcard"><span class="fck">✓</span><div><div class="nm">24/7 call answering</div><div class="ds">Day, night, weekend, three at once — never a voicemail.</div></div></div>
+      <div class="fcard"><span class="fck">✓</span><div><div class="nm">Direct job <b>booking</b></div><div class="ds">The job is created directly in your ServiceTitan — nothing re-keyed.</div></div></div>
+      <div class="fcard"><span class="fck">✓</span><div><div class="nm">Technician <b>dispatching</b></div><div class="ds">Assigned to the right tech on your own schedule.</div></div></div>
+      <div class="fcard"><span class="fck">✓</span><div><div class="nm">Returning-caller recognition</div><div class="ds">Pulls their record, confirms the address, knows their history.</div></div></div>
+      <div class="fcard"><span class="fck">✓</span><div><div class="nm">Service-area verification</div><div class="ds">Confirms you cover the ZIP before he books it.</div></div></div>
+      <div class="fcard"><span class="fck">✓</span><div><div class="nm">Reschedules &amp; cancellations</div><div class="ds">Moves or cancels the job and frees the slot.</div></div></div>
+      <div class="fcard"><span class="fck">✓</span><div><div class="nm">Five languages</div><div class="ds">English, Spanish, French, German, Portuguese.</div></div></div>
+      <div class="fcard"><span class="fck">✓</span><div><div class="nm">Call recording &amp; transcripts</div><div class="ds">Every call saved, transcribed and searchable.</div></div></div>
+      <div class="fcard"><span class="fck">✓</span><div><div class="nm">Custom voice &amp; personality</div><div class="ds">Mark sounds the way you want your office to sound.</div></div></div>
+    </div>
+    <div class="everyplan"><b>Every feature above. Every plan.</b></div>
   </div>
-  <div>
-    <div class="eyebrow" style="margin-bottom:9px">BUILT FOR THE TRADES — NOT JUST ONE</div>
+</section>
+
+<!-- WORKFLOW animation: hello to dispatched -->
+<section class="section flow">
+  <div class="sechead">
+    <div class="eyebrow">From hello to dispatched</div>
+    <h2 class="grk">One call becomes a booked, dispatched job — <span class="cyn">automatically, directly in ServiceTitan.</span></h2>
+  </div>
+  <div class="flowstrip">
+    <div class="flowstrip-line"></div>
+    <div class="step"><div class="dot">📞</div><div class="num">Step 1</div><div class="nm">Customer calls</div><div class="ds">Mark answers in your company's name.</div></div>
+    <div class="step"><div class="dot">👤</div><div class="num">Step 2</div><div class="nm">Customer recognized</div><div class="ds">Mark pulls up their record and history.</div></div>
+    <div class="step"><div class="dot">📅</div><div class="num">Step 3</div><div class="nm">Job booked</div><div class="ds">Created directly in ServiceTitan.</div></div>
+    <div class="step"><div class="dot">🚚</div><div class="num">Step 4</div><div class="nm">Tech dispatched</div><div class="ds">Assigned on your own schedule.</div></div>
+  </div>
+  <p class="flowfoot"><b>No messages to return. No manual re-entry.</b> The call ends with the job already on the board.</p>
+</section>
+
+<!-- ServiceTitan connect band -->
+<section class="section">
+  <div class="stband">
+    <div class="eyebrow">Your CRM. Your customers. Your schedule.</div>
+    <h2 class="grk">Mark works <span class="cyn">inside</span> ServiceTitan — not beside it.</h2>
+    <div class="connect">
+      <span class="node mark"><span class="bars">|||</span> Mark AI</span>
+      <span class="wire"></span>
+      <span class="node st"><img src="/assets/servicetitan.png" alt="ServiceTitan"> ServiceTitan</span>
+    </div>
+    <p>Your team keeps working in ServiceTitan. Mark handles the calls, recognizes customers, books, reschedules and dispatches — every action written straight into the system you already run on. Connected directly. Not just taking messages.</p>
+  </div>
+</section>
+
+<!-- WHY he's different -->
+<section class="section">
+  <div class="sechead">
+    <div class="eyebrow">You've never heard a phone agent do this</div>
+    <h2 class="grk">This isn't a phone tree reading options. It's an office manager who <span class="gld">thinks.</span></h2>
+  </div>
+  <div class="why">
+    <div class="witem"><div class="t"><span class="b">✦</span>He reasons — he's not on a script</div><div class="s">Ask things in any order, change your mind, throw him a curveball. Mark follows the conversation like a person, because he's actually reasoning about your job — not matching keywords.</div></div>
+    <div class="witem"><div class="t"><span class="b">✦</span>He quotes a real price, on the phone</div><div class="s">Not "someone will call you back." Mark prices the job off your real pricebook and tells the customer right then — the moment they're ready to buy.</div></div>
+    <div class="witem"><div class="t"><span class="b">✦</span>He books it into the calendar</div><div class="s">While the customer is still on the line, the job is on the schedule in your system — captured, not jotted on a sticky note for later.</div></div>
+    <div class="witem"><div class="t"><span class="b">✦</span>He never misses — ever</div><div class="s">2 a.m., Sunday, or three calls ringing at once: every one is answered in your company's name and worked all the way to a booking.</div></div>
+  </div>
+</section>
+
+<!-- whole front office -->
+<section class="section">
+  <div class="sechead">
+    <div class="eyebrow">And the call is the small part</div>
+    <h2 class="grk">Mark runs the whole front office.</h2>
+    <p class="lede">The call you just heard is Mark on a slow day. Behind it, he works every lead and every follow-up your team never has time for — automatically, around the clock.</p>
+  </div>
+  <div class="ogrid">
+    <div class="ocard"><div class="ic">📞</div><div><div class="nm">Answers &amp; books every call</div><div class="ds">In your company's name, straight into your scheduling system.</div></div></div>
+    <div class="ocard"><div class="ic">⚡</div><div><div class="nm">Calls new leads back in under a minute</div><div class="ds">Web forms, Google ads, Local Services — worked the second they land.</div></div></div>
+    <div class="ocard"><div class="ic">💬</div><div><div class="nm">Texts and follows up</div><div class="ds">Chases the quote, answers the question, nudges the fence-sitter so leads don't go cold.</div></div></div>
+    <div class="ocard"><div class="ic">⭐</div><div><div class="nm">Confirms tomorrow's jobs</div><div class="ds">Day-before confirmations that cut no-shows and keep the schedule tight.</div></div></div>
+    <div class="ocard"><div class="ic">🔁</div><div><div class="nm">Wins back past customers</div><div class="ds">Reaches out to people you haven't heard from and gets them back on the books.</div></div></div>
+    <div class="ocard"><div class="ic">🏢</div><div><div class="nm">Handles commercial &amp; property managers</div><div class="ds">Work orders, approvals and the repeat accounts that pay the bills.</div></div></div>
+  </div>
+
+  <div class="trades">
+    <div class="eyebrow" style="color:var(--mut)">Built for the trades — not just one</div>
     <div class="chips">
-      <span class="chip">Handyman</span>
-      <span class="chip">HVAC</span>
-      <span class="chip">Plumbing</span>
-      <span class="chip">Electrical</span>
-      <span class="chip">Garage Door</span>
-      <span class="chip">Chimney Sweep</span>
-      <span class="chip">Water Treatment</span>
-      <span class="chip">Landscape</span>
-      <span class="chip">Pool Service</span>
-      <span class="chip">Septic</span>
-      <span class="chip">Pest Control</span>
-      <span class="chip">Lawn Care</span>
+      <span class="chip">Handyman</span><span class="chip">HVAC</span><span class="chip">Plumbing</span>
+      <span class="chip">Electrical</span><span class="chip">Garage Door</span><span class="chip">Chimney Sweep</span>
+      <span class="chip">Water Treatment</span><span class="chip">Landscape</span><span class="chip">Pool Service</span>
+      <span class="chip">Septic</span><span class="chip">Pest Control</span><span class="chip">Lawn Care</span>
       <span class="chip all">+ All industries</span>
     </div>
   </div>
 </section>
 
-<!-- EVERYPLAN_V1 (David, Dec 2026): make it unmistakable that Mark is NOT an AI answering service. Every
-     plan answers AND books AND dispatches the job directly in ServiceTitan, plus the baseline below. Competitor
-     line stays accurate (they meter/modularize - not "they only take a message", since Avoca/Broccoli do book). -->
-<section class="allplans pad" aria-label="Standard on every Mark plan">
-  <div class="eyebrow">STANDARD ON EVERY PLAN — NOT AN ANSWERING SERVICE</div>
-  <h2 class="serif">Everything here is built into <em>every</em> Mark plan — and all of it happens right inside your ServiceTitan.</h2>
-  <p class="aplede">Rosie, Avoca, Broccoli and the rest make you piece it together — pay for inbound, pay extra for outbound, and still work out of their app, not yours. <b>Every Mark plan does all of this</b>, and every bit of it lands straight in your ServiceTitan — booked, dispatched, done.</p>
-  <div class="apgrid">
-    <div class="apc"><span class="apck">✓</span><div><div class="nm">Answers every call, 24/7</div><div class="ds">Day, night, weekend, three at once — never a voicemail, never a missed job.</div></div></div>
-    <div class="apc"><span class="apck">✓</span><div><div class="nm">Books <b>and dispatches</b> in ServiceTitan</div><div class="ds">The job lands on the right tech's schedule in your own system — nothing re-keyed later.</div></div></div>
-    <div class="apc"><span class="apck">✓</span><div><div class="nm">Greets returning callers by name</div><div class="ds">Pulls their record, confirms the address, and already knows their history.</div></div></div>
-    <div class="apc"><span class="apck">✓</span><div><div class="nm">Service-area check, reschedules &amp; cancellations</div><div class="ds">Confirms you cover the ZIP, moves or cancels the job, and frees the slot.</div></div></div>
-    <div class="apc"><span class="apck">✓</span><div><div class="nm">Five languages, every call recorded &amp; transcribed</div><div class="ds">English, Spanish, French, German, Portuguese — every call saved and searchable.</div></div></div>
-    <div class="apc"><span class="apck">✓</span><div><div class="nm">Pick your voice &amp; personality</div><div class="ds">Mark sounds the way you want your office to sound.</div></div></div>
-  </div>
-</section>
-
-<section class="value" aria-label="Why Mark is different">
-  <div>
-    <div class="eyebrow">YOU'VE NEVER HEARD A PHONE AGENT DO THIS</div>
-    <h2 class="serif">This isn't a phone tree reading you options. It's an office manager who <em>thinks.</em></h2>
-  </div>
-  <div class="dgrid">
-    <div class="ditem"><div class="t">He reasons — he's not on a script</div><div class="s">Ask things in any order, change your mind, throw him a curveball. Mark follows the conversation like a person, because he's actually reasoning about your job — not matching keywords.</div></div>
-    <div class="ditem"><div class="t">He quotes a real price, on the phone</div><div class="s">Not "someone will call you back." Mark prices the job off the real pricebook and tells the customer right then — the moment they're ready to buy.</div></div>
-    <div class="ditem"><div class="t">He books it into the calendar</div><div class="s">While the customer is still on the line, Mark puts the job on the schedule in your system — captured, not jotted on a sticky note for later.</div></div>
-    <div class="ditem"><div class="t">He never misses — ever</div><div class="s">2 a.m., Sunday, or three calls ringing at once: every single one is answered in your company's name and worked all the way to a booking.</div></div>
-  </div>
-</section>
-
-<section class="office">
-  <div class="eyebrow">AND THE CALL IS THE SMALL PART</div>
-  <h2 class="serif">Mark runs the whole front office.</h2>
-  <p class="lede">The call you just heard is Mark on a slow day. Behind it, he's working every lead and every follow-up your team never has time for — automatically, around the clock.</p>
-  <div class="ogrid">
-    <div class="ocard"><div class="ic">📞</div><div><div class="nm">Answers &amp; books every call</div><div class="ds">In your company's name, straight into your scheduling system.</div></div></div>
-    <div class="ocard"><div class="ic">⚡</div><div><div class="nm">Calls new leads back in under a minute</div><div class="ds">Web forms, Google ads, Local Services — worked the second they land.</div></div></div>
-    <div class="ocard"><div class="ic">💬</div><div><div class="nm">Texts and follows up</div><div class="ds">Chases the quote, answers the question, nudges the fence-sitter — so leads don't go cold.</div></div></div>
-    <div class="ocard"><div class="ic">⭐</div><div><div class="nm">Confirms tomorrow's jobs</div><div class="ds">Day-before confirmations that cut no-shows and keep the schedule tight.</div></div></div>
-    <div class="ocard"><div class="ic">🔁</div><div><div class="nm">Wins back past customers</div><div class="ds">Reaches out to people you haven't heard from in a while and gets them back on the books.</div></div></div>
-    <div class="ocard"><div class="ic">🏢</div><div><div class="nm">Handles commercial &amp; property managers</div><div class="ds">Work orders, approvals and the repeat accounts that pay the bills.</div></div></div>
-  </div>
-</section>
-
-<section class="close">
-  <div class="eyebrow" style="letter-spacing:2px;color:var(--goldInk)">READY WHEN YOU ARE</div>
-  <h2 class="serif">That was Mark introducing himself. Imagine him on every call you've been missing.</h2>
-  <p class="pricelead">Plans start at <b>just $249/month</b> — pick the one that fits your office and Mark goes to work. Most offices are live within days.</p>
-  <button class="btn" id="seeprice">See pricing →</button>
-  <div class="pricecap" id="pricecap" hidden>
-    <input type="text" id="pname" autocomplete="given-name" placeholder="First name">
-    <input type="email" id="pemail" autocomplete="email" inputmode="email" placeholder="Work email">
-    <button class="btn" id="pricego">Show me the plans →</button>
-    <div class="capnote" id="capnote" role="status" aria-live="polite"></div>
+<!-- CLOSE / pricing gate -->
+<section class="section">
+  <div class="close">
+    <div class="eyebrow" style="color:var(--gold)">Ready when you are</div>
+    <h2 class="grk">That was Mark introducing himself. Imagine him on every call you've been missing.</h2>
+    <p class="pricelead">Plans start at <b>just $249/month</b> — pick the one that fits your office and Mark goes to work.</p>
+    <button class="btn" id="seeprice">See pricing →</button>
+    <div class="pricecap" id="pricecap" hidden>
+      <input type="text" id="pname" autocomplete="given-name" placeholder="First name">
+      <input type="email" id="pemail" autocomplete="email" inputmode="email" placeholder="Work email">
+      <button class="btn" id="pricego">Show me the plans →</button>
+      <div class="capnote" id="capnote" role="status" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
 <p class="fine">Mark AI — Mark The AI Office Manager, LLC. The demo places one automated call to the number you enter, with your consent, so you can hear Mark for yourself. We don't sell your number, and we won't call it again unless you ask.</p>
 
+</div>
 </main>
 
 <script>
@@ -332,7 +404,7 @@ header.top{padding-top:40px;padding-bottom:10px;display:flex;align-items:center;
   function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || '').trim()); }
   function revealCapture(focus){ if (seeprice) seeprice.hidden = true; if (pricecap) pricecap.hidden = false; if (focus){ var pn = document.getElementById('pname'); if (pn) pn.focus(); } }
   if (seeprice) seeprice.addEventListener('click', function(){ revealCapture(true); });
-  // top "See plans" also goes through the name + email gate: scroll to it and open it
+  // top "Explore plans" also goes through the name + email gate: scroll to it and open it
   var seeplanstop = document.getElementById('seeplanstop');
   if (seeplanstop) seeplanstop.addEventListener('click', function(){
     var close = document.querySelector('.close');
