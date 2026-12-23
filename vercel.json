@@ -1,4 +1,8 @@
 {
+  "rewrites": [
+    { "source": "/try", "destination": "/demo.html" },
+    { "source": "/free", "destination": "/demo.html" }
+  ],
   "headers": [
     {
       "source": "/",
@@ -8,6 +12,18 @@
     },
     {
       "source": "/:path*.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, no-cache, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/try",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, no-cache, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/free",
       "headers": [
         { "key": "Cache-Control", "value": "no-store, no-cache, max-age=0, must-revalidate" }
       ]
