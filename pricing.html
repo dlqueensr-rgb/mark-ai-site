@@ -164,7 +164,7 @@ h1{margin:0;font-size:clamp(34px,5vw,54px);line-height:1.05;font-weight:700;max-
   var DASH_TOUR = { starter: true, capture: true, growth: true, callcenter: true, complete: true };   // tiers with a guided dashboard tour / overview (grows as tours are built)
   var DASH_OFFICE = { starter: '__demo__', capture: '__demo_capture__', growth: '__demo_growth__', callcenter: '__demo_callcenter__', complete: '__demo_complete__' }; // each tour runs on its tier's demo office; Complete has its own full-dashboard office
   var DASH_TOUR_LABEL = { complete: '\u25B6 Watch the overview' }; // per-tier button label; default is "Take the guided tour"
-  function dashUrl(tier) { return 'https://markaioffice.com/f/' + (DASH_OFFICE[tier] || '__demo__') + '?tour=' + tier; }
+  function dashUrl(tier) { return 'https://markaioffice.com/f/' + (DASH_OFFICE[tier] || '__demo__') + '?tour=' + tier + '&test=true&src=ytd'; }   /* start the tour showing the demo's test calls (year-to-date) so the calls table and detail beats have data */
   var period = 'annual';          // default to annual so the lower headline price shows first
   var plans = [];
   var tours = {};                 // manifest: tier -> [{ i, text, file }]
